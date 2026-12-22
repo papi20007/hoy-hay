@@ -1,0 +1,15 @@
+{
+  "name": "hoy-hay",
+  "version": "1.0.0",
+  "description": "Ofertas vigentes de restaurantes y tiendas en El Salvador",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/servir.js",
+    "validar": "node scripts/validar.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

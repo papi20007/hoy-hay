@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es-SV">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hoy hay: ofertas vigentes en El Salvador</title>
+  <meta name="description" content="Las ofertas de restaurantes y tiendas en El Salvador que podés usar hoy y esta semana.">
+  <meta property="og:title" content="Hoy hay: ofertas vigentes en El Salvador">
+  <meta property="og:description" content="Mirá qué ofertas de restaurantes y tiendas podés usar hoy.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_SV">
+  <meta name="theme-color" content="#F4F5F6">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Pide estos archivos desde ya, para que la página abra más rápido -->
+  <link rel="modulepreload" href="js/fechas.js">
+  <link rel="modulepreload" href="js/ofertas.js">
+  <link rel="modulepreload" href="js/revisar.js">
+  <link rel="modulepreload" href="js/hoja.js">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+  <header class="barra">
+    <div class="ancho">
+      <a class="marca" href="#inicio">Hoy hay</a>
+      <nav aria-label="Secciones">
+        <a href="#hoy">Hoy</a>
+        <a href="#semana">Esta semana</a>
+      </nav>
+      <button class="icono" id="ir-a-buscar" type="button" aria-label="Buscar ofertas">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 4.5 4.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="ancho">
+      <!-- Aparece si alguien entra con el enlace de una oferta que ya no sirve -->
+      <p class="aviso-enlace" id="aviso-enlace" role="status" hidden></p>
+    </div>
+
+    <div class="portada ancho">
+      <h1><span id="titular">Hoy hay ofertas.</span> <span class="tenue" id="titular-extra"></span></h1>
+      <p class="nota" id="nota-ejemplo" hidden>Página de prueba: los negocios y las ofertas son inventados.</p>
+    </div>
+
+    <!-- Mensaje general: falla de carga o ninguna oferta vigente -->
+    <div class="ancho" id="mensaje" role="alert" hidden>
+      <div class="mensaje">
+        <h2 id="mensaje-titulo"></h2>
+        <p id="mensaje-texto"></p>
+        <button class="boton" id="reintentar" type="button">Volver a intentar</button>
+      </div>
+    </div>
+
+    <div id="contenido">
+      <section id="seccion-destacadas" aria-labelledby="t-destacadas">
+        <h2 class="solo-lector" id="t-destacadas">Destacadas</h2>
+        <ul class="carril" id="destacadas">
+          <!-- Siluetas mientras carga -->
+          <li><div class="grande silueta"></div></li>
+          <li><div class="grande silueta"></div></li>
+          <li><div class="grande silueta"></div></li>
+        </ul>
+      </section>
+
+      <div class="catalogo" id="catalogo">
+        <div class="controles" role="search" aria-label="Buscar y filtrar ofertas">
+          <div class="ancho">
+            <label class="buscador">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 4.5 4.5"/></svg>
+              <span class="solo-lector">Buscar por negocio o producto</span>
+              <input id="buscar" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" placeholder="Buscá un negocio o producto">
+            </label>
+            <div class="fichas">
+              <label class="selector">
+                <span class="solo-lector">Zona</span>
+                <select id="zona"><option value="todas">Todas las zonas</option></select>
+              </label>
+              <div class="categorias" id="categorias" role="group" aria-label="Categorías"></div>
+            </div>
+          </div>
+        </div>
+
+        <section class="seccion ancho" id="hoy" aria-labelledby="t-hoy">
+          <h2 id="t-hoy"><span id="fecha-hoy">Hoy.</span> <span class="tenue">Las que podés usar ya.</span></h2>
+          <div class="resumen">
+            <p id="cuenta" role="status"></p>
+            <label class="selector simple">
+              <span class="solo-lector">Ordenar</span>
+              <select id="orden">
+                <option value="vence">Vencen primero</option>
+                <option value="recientes">Más recientes</option>
+              </select>
+            </label>
+          </div>
+          <ul class="rejilla" id="lista-hoy">
+            <li><div class="tarjeta silueta"></div></li>
+            <li><div class="tarjeta silueta"></div></li>
+            <li><div class="tarjeta silueta"></div></li>
+          </ul>
+          <div class="mensaje" id="sin-hoy" hidden>
+            <h3 id="sin-hoy-titulo"></h3>
+            <p id="sin-hoy-texto"></p>
+            <button class="boton quitar-filtros" type="button">Quitar filtros</button>
+          </div>
+        </section>
+
+        <section class="seccion ancho" id="semana" aria-labelledby="t-semana">
+          <h2 id="t-semana">Esta semana. <span class="tenue">Mirá qué día te conviene.</span></h2>
+          <div class="agenda" id="agenda">
+            <div class="encabezado" aria-hidden="true"><div class="semana" id="dias-semana"></div></div>
+            <ul class="filas" id="lista-semana"></ul>
+          </div>
+          <div class="mensaje" id="sin-semana" hidden>
+            <p id="sin-semana-texto"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="ancho">
+      <p>Las ofertas pueden cambiar sin aviso. Confirmá con el negocio antes de ir.</p>
+      <p>Página independiente. No es de los bancos ni de los negocios que menciona.</p>
+      <p>Las fechas se calculan con la hora de El Salvador.</p>
+    </div>
+  </footer>
+
+  <!-- Detalle de una oferta -->
+  <dialog id="detalle" aria-labelledby="d-titulo">
+    <div class="velo" id="velo"></div>
+    <article class="hoja" id="hoja">
+      <div class="tapa" id="tapa">
+        <span class="cuando" id="d-vigencia"></span>
+        <div id="d-cifra"></div>
+        <button class="cerrar" id="cerrar" type="button" aria-label="Cerrar">
+          <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+        </button>
+      </div>
+      <div class="cuerpo" id="cuerpo">
+        <h2 id="d-titulo"></h2>
+        <p class="lugar" id="d-lugar"></p>
+        <p class="precio" id="d-precio"><span id="d-ahora"></span> <s><span class="solo-lector">Antes </span><span id="d-antes"></span></s></p>
+        <p class="descripcion" id="d-descripcion"></p>
+        <div class="semana dias" id="d-dias" aria-hidden="true"></div>
+        <dl>
+          <dt>Cuándo vale</dt><dd id="d-cuando"></dd>
+          <dt>Condiciones</dt><dd id="d-condiciones"></dd>
+          <dt>Verificada</dt><dd id="d-verificada"></dd>
+        </dl>
+        <p class="nota" id="d-ejemplo">Es una oferta de ejemplo: el negocio no existe.</p>
+        <div class="acciones">
+          <a class="boton" id="d-whatsapp" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12.5v-10M6.5 5.8 10 2.5l3.5 3.3M4 9.5V15a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9.5"/></svg>
+            Compartir por WhatsApp
+          </a>
+          <a class="boton claro" id="d-fuente" target="_blank" rel="noopener noreferrer">Ver la fuente original</a>
+        </div>
+      </div>
+    </article>
+  </dialog>
+
+  <!-- Moldes: app.js los copia y les pone los datos de cada oferta -->
+  <template id="molde-grande">
+    <li><button class="grande" type="button">
+      <span class="fila-alta"><span class="cuando"></span><span class="ejemplo">Ejemplo</span></span>
+      <span class="lugar-cifra"></span>
+      <strong class="titulo"></strong>
+      <small class="negocio"></small>
+    </button></li>
+  </template>
+
+  <template id="molde-tarjeta">
+    <li><button class="tarjeta" type="button">
+      <span class="lugar-cifra"></span>
+      <span class="cuando"></span>
+      <strong class="titulo"></strong>
+      <small class="negocio"></small>
+      <small class="cuales-dias"></small>
+      <span class="ejemplo">Ejemplo</span>
+    </button></li>
+  </template>
+
+  <template id="molde-fila">
+    <li><button class="fila" type="button">
+      <span class="texto">
+        <span class="lugar-cifra"></span>
+        <strong class="titulo"></strong>
+        <small class="negocio"></small>
+        <span class="cuando"></span>
+      </span>
+      <span class="semana tramos"></span>
+      <span class="solo-lector aplica"></span>
+    </button></li>
+  </template>
+
+  <noscript><p class="ancho sin-js">Para ver las ofertas, activá JavaScript en tu navegador.</p></noscript>
+
+  <!-- Con doble clic el navegador no deja cargar los datos: lo explicamos en vez de quedarnos cargando -->
+  <script>
+    if (location.protocol === "file:") {
+      document.getElementById("contenido").hidden = true;
+      document.getElementById("mensaje").hidden = false;
+      document.getElementById("reintentar").hidden = true;
+      document.getElementById("mensaje-titulo").textContent = "Así no se pueden cargar las ofertas.";
+      document.getElementById("mensaje-texto").textContent = "Abrí una terminal en esta carpeta, escribí npm start y entrá a http://localhost:5173";
+    }
+  </script>
+</body>
+</html>

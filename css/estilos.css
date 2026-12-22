@@ -1,0 +1,383 @@
+/* Hoy hay: estilos de toda la página.
+   Orden: valores, base, barra, portada, destacadas, controles, Hoy, Esta semana, detalle,
+   computadora, movimiento. Se escribe primero para celular. */
+
+/* ---------- Valores que se repiten ---------- */
+:root {
+  --fondo: #F4F5F6;
+  --papel: #FFFFFF;
+  --tinta: #15171A;
+  --gris: #5F636A;
+  --linea: #E3E5E8;
+  --suave: #E6E8EB;
+  --urgente: #C9201A;
+  --foco: #1667E0;
+
+  --lados: 20px;
+  --alto-barra: calc(52px + env(safe-area-inset-top, 0px));
+  --alto-fichas: 60px; /* lo que queda fijo de los filtros al bajar */
+
+  --salida: cubic-bezier(0.23, 1, 0.32, 1);  /* arranca rápido y frena suave */
+  --hoja: cubic-bezier(0.32, 0.72, 0, 1);    /* la curva de las hojas de iOS */
+}
+
+/* Un color por categoría. Todos pasan 4.5:1 de contraste con blanco */
+[data-cat="comida"]          { --color: #CF3F0A; }
+[data-cat="supermercado"]    { --color: #0A7A4C; }
+[data-cat="ropa"]            { --color: #2F3E5C; }
+[data-cat="tecnologia"]      { --color: #1360D4; }
+[data-cat="belleza"]         { --color: #B92F62; }
+[data-cat="entretenimiento"] { --color: #0C7480; }
+[data-cat="otros"]           { --color: #6A5A3C; }
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; }
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--alto-barra) + var(--alto-fichas) + 16px);
+  scrollbar-gutter: stable; /* la página no brinca al abrir el detalle */
+}
+html.detalle-abierto { overflow: hidden; }
+
+body {
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 400 1rem/1.45 Inter, system-ui, sans-serif;
+  font-optical-sizing: auto;
+  overflow-x: clip;
+}
+button, input, select { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
+button, a, select { touch-action: manipulation; }
+a { color: inherit; }
+ul { list-style: none; padding: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+::selection { background: var(--tinta); color: #fff; }
+
+.ancho { max-width: 1120px; margin-inline: auto; padding-inline: var(--lados); }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tenue { color: var(--gris); }
+.nota { color: var(--gris); font-size: 0.9375rem; }
+
+h1 {
+  max-width: 14ch;
+  min-height: 2.04em; /* aparta dos líneas para que nada se mueva al cargar */
+  font-size: min(10.9vw, clamp(2.5rem, 1.65rem + 4.4vw, 4.75rem));
+  font-weight: 700; line-height: 1.02; letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem);
+  font-weight: 700; line-height: 1.12; letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+h2 .tenue { display: block; }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 50px; padding-inline: 24px; border-radius: 99px;
+  background: var(--tinta); color: #fff; font-weight: 600; text-decoration: none;
+  transition: transform 140ms var(--salida);
+}
+.boton.claro { background: var(--suave); color: var(--tinta); }
+
+.mensaje { padding-block: 32px 24px; }
+.mensaje h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+.mensaje p { color: var(--gris); max-width: 44ch; margin-top: 6px; }
+.mensaje .boton { margin-top: 20px; }
+.sin-js { padding-block: 24px; }
+
+/* ---------- Barra de arriba ---------- */
+.barra, .controles {
+  background: rgb(244 245 246 / 0.8);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+.barra { position: sticky; top: 0; z-index: 10; padding-top: env(safe-area-inset-top, 0px); view-transition-name: barra; }
+.barra .ancho { display: flex; align-items: center; height: 52px; }
+.marca {
+  display: grid; align-items: center; min-height: 44px; margin-right: auto;
+  font-size: min(1.0625rem, 5.4vw); font-weight: 700; letter-spacing: -0.015em; text-decoration: none;
+}
+.barra a { white-space: nowrap; }
+.barra nav { display: flex; }
+/* El tope en vw evita que la barra se desborde cuando alguien usa letra grande */
+.barra nav a { display: grid; align-items: center; min-height: 44px; padding-inline: 10px; font-size: min(0.9375rem, 4.7vw); font-weight: 500; text-decoration: none; }
+.icono { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin-right: -12px; }
+
+/* ---------- Título grande ---------- */
+.portada { padding-block: 20px 22px; }
+.portada .nota { margin-top: 12px; }
+.aviso-enlace { margin-top: 12px; padding: 14px 18px; border-radius: 16px; background: var(--papel); font-weight: 500; }
+
+/* ---------- El descuento en grande ---------- */
+.cifra { display: flex; align-items: stretch; font-weight: 700; line-height: 0.8; letter-spacing: -0.03em; white-space: nowrap; }
+.lado { display: flex; flex-direction: column; justify-content: space-between; margin-left: 0.09em; letter-spacing: 0; line-height: 0.8; }
+.lado b { font-size: 0.46em; }
+.lado i { font-size: max(0.17em, 0.875rem); font-style: normal; font-weight: 600; letter-spacing: -0.01em; }
+
+.cuando { font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
+.cuando.urgente { color: var(--urgente); }
+.ejemplo { font-size: 0.875rem; font-weight: 500; }
+
+/* ---------- Destacadas: carrusel que se desliza ---------- */
+.carril {
+  display: flex; gap: 14px; padding: 0 var(--lados);
+  overflow-x: auto; scrollbar-width: none;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--lados);
+}
+.carril::-webkit-scrollbar { display: none; }
+.carril > li { flex: 0 0 min(80vw, 330px); scroll-snap-align: start; }
+.carril > li:only-child { flex-basis: 100%; }
+
+.grande {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start;
+  width: 100%; height: clamp(360px, 52svh, 440px); padding: 20px; overflow: hidden;
+  border-radius: 28px; background: var(--color); color: #fff; text-align: left;
+  transition: transform 160ms var(--salida);
+}
+.fila-alta { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.grande .cuando, .tapa .cuando { padding: 6px 13px; border-radius: 99px; background: #fff; }
+.grande .cuando:not(.urgente), .tapa .cuando:not(.urgente) { color: var(--tinta); }
+.grande .cifra { margin-block: auto; font-size: calc(min(9.5rem, 36vw) * var(--escala, 1)); }
+.grande .titulo { font-size: 1.5rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.grande small { margin-top: 4px; font-size: 0.9375rem; }
+/* Los nombres larguísimos se cortan con "…" para no tapar el descuento. En el detalle salen completos */
+.grande .titulo, .grande small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+
+/* Con foto: la imagen ocupa la parte de arriba y el descuento baja */
+.grande.con-foto small { -webkit-line-clamp: 1; }
+.grande .foto { position: absolute; inset: 0 0 auto; width: 100%; height: 46%; object-fit: cover; }
+.grande.con-foto .fila-alta { position: relative; }
+.grande.con-foto .ejemplo { padding: 6px 13px; border-radius: 99px; background: var(--color); }
+.grande.con-foto .cifra { margin-block: auto 18px; font-size: calc(5rem * var(--escala, 1)); }
+
+/* ---------- Buscador y filtros ---------- */
+.catalogo { padding-top: 40px; min-height: 100svh; } /* con pocos resultados, la página no brinca */
+.controles {
+  /* Al bajar, el buscador se esconde detrás de la barra y quedan las categorías */
+  position: sticky; top: calc(var(--alto-barra) - 58px); z-index: 9;
+  padding-block: 10px; view-transition-name: controles;
+}
+/* Si estás buscando, el buscador se queda a la vista */
+.controles:has(#buscar:focus), .controles:has(#buscar:not(:placeholder-shown)) { top: var(--alto-barra); }
+
+.buscador { display: flex; align-items: center; gap: 10px; height: 48px; padding-inline: 16px; border-radius: 14px; background: var(--suave); }
+.buscador input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; }
+.buscador input::placeholder { color: #54585F; opacity: 1; }
+.buscador:focus-within { outline: 3px solid var(--foco); outline-offset: 1px; }
+
+.fichas {
+  display: flex; gap: 8px; margin: 6px calc(var(--lados) * -1) -4px; padding: 4px var(--lados);
+  overflow-x: auto; scrollbar-width: none;
+}
+.fichas::-webkit-scrollbar { display: none; }
+.categorias { display: flex; gap: 8px; }
+.categorias button, .selector select { height: 40px; border-radius: 99px; background-color: var(--papel); font-size: 0.9375rem; font-weight: 500; }
+.categorias button { flex: none; padding-inline: 16px; transition: background-color 180ms ease, color 180ms ease, transform 140ms var(--salida); }
+.categorias button[aria-pressed="true"] { background-color: var(--tinta); color: #fff; }
+
+.selector { flex: none; }
+.selector select {
+  appearance: none; -webkit-appearance: none; border: 0; cursor: pointer;
+  padding: 0 34px 0 16px; field-sizing: content;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235F636A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center;
+}
+.selector select.elegida { box-shadow: inset 0 0 0 2px var(--tinta); }
+.selector.simple select { background-color: transparent; padding-inline: 0 20px; background-position: right 0 center; }
+/* iOS acerca la página si el texto de un control mide menos de 16px */
+@media (pointer: coarse) { .selector select { font-size: 1rem; } }
+
+/* ---------- Hoy ---------- */
+.seccion { padding-top: 28px; }
+#hoy { scroll-margin-top: 42px; } /* al saltar a Hoy, el buscador se ve completo */
+#semana { padding-top: 64px; }
+.resumen { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; color: var(--gris); }
+
+.rejilla { display: grid; gap: 12px; padding-top: 8px; }
+.tarjeta {
+  /* Con flex-wrap, si el descuento y la vigencia no caben juntos, la vigencia baja sola */
+  position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; align-content: flex-start; column-gap: 12px;
+  width: 100%; height: 100%; padding: 20px; overflow: hidden;
+  border-radius: 22px; background: var(--papel); text-align: left;
+  transition: transform 160ms var(--salida);
+}
+.tarjeta .cifra { color: var(--color); font-size: calc(3.5rem * max(var(--escala, 1), 0.45)); min-height: 2.8rem; }
+.tarjeta .titulo { flex: 0 0 100%; margin-top: 18px; font-size: 1.125rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.012em; overflow-wrap: anywhere; }
+.tarjeta small { margin-top: 3px; font-size: 0.9375rem; color: var(--gris); overflow-wrap: anywhere; }
+.tarjeta .negocio { flex: 0 0 100%; }
+.tarjeta .cuales-dias { color: var(--tinta); font-weight: 500; }
+.tarjeta .ejemplo { align-self: flex-end; color: var(--gris); }
+.tarjeta .foto { flex: none; width: calc(100% + 40px); aspect-ratio: 16 / 9; margin: -20px -20px 20px; object-fit: cover; }
+
+/* ---------- Esta semana: una agenda de siete columnas ---------- */
+.agenda { container-type: inline-size; margin-top: 18px; border-radius: 22px; background: var(--papel); }
+.semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.encabezado {
+  position: sticky; top: calc(var(--alto-barra) + var(--alto-fichas) - 1px); z-index: 2;
+  padding: 12px 14px 8px; border-radius: 22px 22px 0 0;
+  background: var(--papel); border-bottom: 1px solid var(--linea);
+}
+.encabezado .semana div { display: grid; justify-items: center; gap: 3px; font-size: 0.8125rem; color: var(--gris); }
+.encabezado b { display: grid; place-items: center; width: min(2em, 100%); aspect-ratio: 1; border-radius: 50%; font-size: 1rem; font-weight: 600; color: var(--tinta); }
+.encabezado .es-hoy b { background: var(--tinta); color: #fff; }
+.encabezado .paso b { color: #6C7077; font-weight: 400; }
+
+.fila { position: relative; display: block; width: 100%; padding: 16px 14px; text-align: left; transition: transform 160ms var(--salida); }
+.filas li + li { border-top: 1px solid var(--linea); }
+.fila .texto { display: grid; grid-template-columns: 3.625rem minmax(0, 1fr) auto; column-gap: 10px; align-items: baseline; padding-inline: 6px; }
+.fila .cifra { display: block; grid-row: 1 / span 2; color: var(--color); font-size: 1.25rem; line-height: 1.1; }
+.fila .cifra.larga { font-size: 1rem; white-space: normal; letter-spacing: -0.02em; }
+.fila .titulo { grid-column: 2; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.fila .negocio { grid-column: 2 / -1; grid-row: 2; font-size: 0.9375rem; color: var(--gris); overflow-wrap: anywhere; }
+.fila .cuando { grid-area: 1 / 3; font-size: 0.875rem; font-weight: 500; }
+.fila .cuando:not(.urgente) { color: var(--gris); }
+.tramos { margin-top: 12px; }
+.tramo { grid-row: 1; height: 8px; margin-inline: 4px; border-radius: 99px; background: var(--color); }
+
+/* Con poco espacio (celular angosto o letra grande) la vigencia baja, para que el título quepa */
+@container (max-width: 20.9rem) {
+  .fila .titulo { grid-column: 2 / -1; }
+  .fila .cuando { grid-area: 3 / 2; margin-top: 2px; }
+}
+
+footer { padding-block: 72px calc(48px + env(safe-area-inset-bottom, 0px)); color: var(--gris); font-size: 0.9375rem; }
+
+/* ---------- Siluetas mientras carga ---------- */
+.silueta { background: var(--suave); }
+.tarjeta.silueta { height: 156px; }
+
+/* ---------- Detalle: la hoja que sube ---------- */
+dialog {
+  position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
+  padding: 0; border: 0; background: none; color: var(--tinta); overflow: hidden;
+}
+dialog::backdrop { background: none; } /* el fondo oscuro lo pone .velo, para moverlo junto con la hoja */
+.velo { position: absolute; inset: 0; background: rgb(12 14 18 / 0.5); opacity: 0; }
+.hoja {
+  position: absolute; inset: auto 0 0; display: flex; flex-direction: column; max-height: 94dvh; overflow: hidden;
+  border-radius: 28px 28px 0 0; background: var(--papel); transform: translateY(100%);
+}
+.tapa { position: relative; flex: none; padding: 34px 22px 26px; background: var(--color); color: #fff; touch-action: none; }
+.tapa::before { content: ""; position: absolute; top: 9px; left: calc(50% - 20px); width: 40px; height: 5px; border-radius: 9px; background: rgb(255 255 255 / 0.6); }
+.tapa .cuando { display: inline-block; }
+.tapa .cifra { margin: 26px 0 6px -0.03em; font-size: calc(clamp(6.5rem, 34vw, 9.5rem) * var(--escala, 1)); user-select: none; -webkit-user-select: none; }
+.cerrar { position: absolute; top: 18px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: rgb(0 0 0 / 0.22); color: #fff; }
+.cerrar:focus-visible { outline-color: #fff; }
+
+.cuerpo { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 22px 22px calc(22px + env(safe-area-inset-bottom, 0px)); }
+.cuerpo .foto { display: block; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 20px; border-radius: 16px; object-fit: cover; }
+.cuerpo h2 { font-size: 1.75rem; overflow-wrap: anywhere; }
+.lugar { margin-top: 4px; color: var(--gris); }
+.precio { margin-top: 14px; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; }
+.precio s { margin-left: 4px; font-size: 1.0625rem; font-weight: 400; color: var(--gris); }
+.descripcion { margin-top: 14px; max-width: 60ch; }
+.dias { margin: 20px -4px 0; }
+.dias span { justify-self: center; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font-size: 0.9375rem; color: var(--gris); }
+.dias .si { background: var(--color); color: #fff; font-weight: 600; }
+.cuerpo dl { margin-top: 6px; }
+.cuerpo dt { margin-top: 14px; font-weight: 600; }
+.cuerpo dd { margin: 2px 0 0; color: #44484E; overflow-wrap: anywhere; }
+.cuerpo .nota { margin-top: 14px; }
+.acciones { display: grid; gap: 10px; margin-top: 22px; }
+
+/* ---------- Respuesta al toque y al mouse ---------- */
+.grande:active, .tarjeta:active, .fila:active { transform: scale(0.98); }
+.boton:active, .categorias button:active { transform: scale(0.96); }
+
+/* El hover va solo donde hay mouse, para que no quede pegado en el celular */
+@media (hover: hover) and (pointer: fine) {
+  button.grande:hover, button.tarjeta:hover { transform: scale(1.012); }
+  button.grande:active, button.tarjeta:active { transform: scale(0.985); }
+  .fila:hover .titulo, .barra nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+/* ---------- Pantallas más anchas ---------- */
+@media (min-width: 760px) {
+  .portada { padding-block: 56px 40px; }
+  h2 .tenue { display: inline; }
+  .catalogo { padding-top: 72px; }
+  .seccion { padding-top: 40px; }
+  #semana { padding-top: 112px; }
+  .buscador { max-width: 460px; }
+
+  .rejilla { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .tarjeta { padding: 26px; }
+  .tarjeta .cifra { font-size: calc(4.5rem * max(var(--escala, 1), 0.4)); min-height: 3.6rem; }
+  .tarjeta .titulo { margin-top: 30px; }
+  .tarjeta .foto { width: calc(100% + 52px); margin: -26px -26px 24px; }
+  .tarjeta.silueta { height: 208px; }
+
+  .encabezado, .fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 440px); align-items: center; padding-inline: 26px; }
+  .encabezado .semana { grid-column: 2; }
+  .fila .texto { grid-template-columns: 84px minmax(0, 1fr) auto; padding: 0 28px 0 0; }
+  .fila .cifra { font-size: 1.625rem; }
+  .fila .cifra.larga { font-size: 1.125rem; }
+  .tramos { margin-top: 0; }
+
+  .hoja { inset: 0; width: 520px; height: fit-content; max-height: min(90dvh, 860px); margin: auto; border-radius: 28px; }
+  .tapa { padding-top: 24px; touch-action: auto; }
+  .tapa::before { display: none; }
+  .tapa .cifra { margin-top: 22px; font-size: calc(7.5rem * var(--escala, 1)); }
+  /* Los botones quedan siempre a la vista, aunque el texto sea largo */
+  .acciones { position: sticky; bottom: -22px; grid-template-columns: auto 1fr; margin: 8px -22px -22px; padding: 14px 22px 22px; background: var(--papel); }
+  .acciones .boton { padding-inline: 18px; }
+}
+@media (min-width: 1000px) {
+  .carril { max-width: 1120px; margin-inline: auto; overflow: visible; }
+  .carril > li { flex: 1 1 0; min-width: 0; }
+  .grande { height: 440px; padding: 26px; }
+  .grande .cifra { font-size: calc(clamp(8.4rem, 13.5vw, 10rem) * var(--escala, 1)); }
+}
+/* En pantallas muy bajas (celular acostado) el encabezado de la agenda no se queda fijo */
+@media (max-height: 560px) {
+  .encabezado { position: static; }
+}
+
+/* ---------- Movimiento ligado al scroll ----------
+   Lo maneja el navegador: avanza y retrocede con el dedo.
+   Si el navegador no lo soporta, todo se ve igual, pero quieto. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  @supports (animation-timeline: view()) {
+    /* El título grande se va y el nombre aparece en la barra */
+    h1 { transform-origin: 0 100%; animation: se-va linear both; animation-timeline: scroll(root); animation-range: 0 260px; }
+    .marca:not(:focus-visible) { animation: aparece linear both; animation-timeline: scroll(root); animation-range: 40px 130px; }
+
+    /* Las tarjetas suben y se acomodan al entrar en pantalla */
+    .rejilla > li, .filas > li, .seccion > h2 {
+      animation: sube linear both; animation-timeline: view(); animation-range: entry 0% entry 90%;
+    }
+    /* Con el teclado, lo que tiene el foco se ve completo */
+    .rejilla > li:focus-within, .filas > li:focus-within { animation: none; }
+
+    /* En el carrusel, el descuento se desliza a otra velocidad que la tarjeta */
+    @media (max-width: 599px) {
+      .carril > li { view-timeline: --tarjeta inline; animation: enfoca linear both; animation-timeline: --tarjeta; }
+      .carril .cifra { animation: desliza linear both; animation-timeline: --tarjeta; }
+    }
+  }
+}
+@keyframes se-va   { to { opacity: 0; transform: translateY(-18px) scale(0.94); } }
+@keyframes aparece { from { opacity: 0; transform: translateY(8px); } }
+@keyframes sube    { from { opacity: 0; transform: translateY(44px) scale(0.965); } }
+@keyframes enfoca  { 0%, 100% { transform: scale(0.9); } 38%, 62% { transform: scale(1); } }
+@keyframes desliza { 0% { transform: translateX(34%); } 44%, 58% { transform: none; } 100% { transform: translateX(-34%); } }
+
+/* Al filtrar u ordenar, las tarjetas viajan a su nuevo lugar */
+::view-transition-group(*) { animation-duration: 380ms; animation-timing-function: var(--hoja); }
+::view-transition-old(*), ::view-transition-new(*) { animation-duration: 220ms; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+
+/* Para quien pide menos transparencia o más contraste en su dispositivo */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .barra, .controles { background: var(--fondo); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --gris: #3C4046; --linea: #8A8E95; }
+}

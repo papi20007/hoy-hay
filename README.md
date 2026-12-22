@@ -1,0 +1,74 @@
+# Hoy hay
+
+Página con las ofertas de restaurantes y tiendas en El Salvador que se pueden usar hoy y esta semana.
+Está hecha con HTML, CSS y JavaScript, sin framework ni instalación de paquetes.
+
+> Las 18 ofertas son reales y se comprobaron el 22 de diciembre de 2026 en las páginas de los bancos que las publican. Todas vencen a más tardar el 31 de diciembre: hay que agregar nuevas para que la página no quede vacía.
+>
+> Las 15 ofertas inventadas del principio están en `pruebas/ofertas-de-ejemplo.json`.
+
+## Verla en tu computadora
+
+Necesitás [Node.js](https://nodejs.org) 20.11 o más nuevo. En una terminal, dentro de esta carpeta:
+
+```
+npm start
+```
+
+Después entrá a <http://localhost:5173>. Para apagarla: `Ctrl + C`.
+
+Si abrís `index.html` con doble clic no va a funcionar, porque el navegador no deja leer `ofertas.json` de esa forma.
+
+## Agregar una oferta
+
+1. Abrí `data/ofertas.json`, copiá una oferta completa y pegala en la lista. Entre una oferta y otra va una coma.
+2. Cambiá los datos y borrá la línea `"ejemplo": true` si la oferta es real.
+3. Revisá que todo esté bien:
+
+```
+npm run validar
+```
+
+| Campo | Qué lleva |
+| --- | --- |
+| `id` | Único, en minúsculas, con números y guiones: `"pupusas-2x1"` |
+| `negocio`, `titulo`, `descripcion`, `zona`, `condiciones` | Texto |
+| `categoria` | `comida`, `supermercado`, `ropa`, `tecnologia`, `belleza`, `entretenimiento` u `otros` |
+| `tipo` | `"semanal"` (vale todos los días entre sus fechas) o `"diaria"` (solo ciertos días) |
+| `dias` | Solo para las diarias: `["martes", "jueves"]` |
+| `fechaInicio`, `fechaFin` | `AAAA-MM-DD`. Las dos fechas cuentan |
+| `fechaVerificada` | Cuándo confirmaste la oferta |
+| `enlaceFuente` | Dónde la viste, con `https://` |
+| `destacada` | `true` o `false`. Máximo 3 en `true` |
+| `precioAntes`, `precioOferta` | Opcionales. Números sin `$`: `4.5` |
+| `descuento` | Opcional. Texto corto para lo que no es porcentaje: `"2x1"`, `"Gratis"` |
+| `imagen` | Opcional. Guardala en `img/` y escribí `"img/pupusas.jpg"` |
+| `zona` especial | `"Todo el país"` aparece en cualquier zona que elijan |
+| `ejemplo` | Opcional. `true` la marca como oferta de prueba |
+
+Si no ponés `descuento`, la página calcula el porcentaje con los dos precios.
+
+## Publicarla gratis
+
+**GitHub Pages**
+
+1. Creá un repositorio público en GitHub y subí todos los archivos de esta carpeta.
+2. En el repositorio, entrá a **Settings → Pages**.
+3. En **Source** elegí **Deploy from a branch**, después la rama `main` y la carpeta `/ (root)`. Guardá.
+4. En unos minutos, ahí mismo aparece la dirección de tu página.
+
+Para actualizar las ofertas, cambiá `data/ofertas.json` en el repositorio: la página se publica sola.
+
+## Qué hay en cada archivo
+
+| Archivo | Para qué sirve |
+| --- | --- |
+| `index.html` | La estructura de la página |
+| `css/estilos.css` | Colores, tamaños y movimientos |
+| `js/fechas.js` | Qué día es hoy en El Salvador y cuándo vale cada oferta |
+| `js/ofertas.js` | Secciones, orden, filtros y descuentos |
+| `js/revisar.js` | Las reglas para saber si una oferta está bien escrita |
+| `js/hoja.js` | El detalle que sube y se arrastra |
+| `js/app.js` | Une todo y responde a los toques |
+| `scripts/` | El servidor local y el validador |
+| `pruebas/` | Pruebas de fechas y del validador. Se corren con `npm test` |
