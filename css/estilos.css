@@ -148,6 +148,8 @@ h2 .tenue { display: block; }
 /* Los nombres larguísimos se cortan con "…" para no tapar el descuento. En el detalle salen completos */
 .grande .titulo, .grande small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 
+.foto { background: #e3e5e8; } /* se ve mientras la foto carga */
+
 /* Con foto: la imagen ocupa la parte de arriba y el descuento baja */
 .grande.con-foto small { -webkit-line-clamp: 1; }
 .grande .foto { position: absolute; inset: 0 0 auto; width: 100%; height: 46%; object-fit: cover; }

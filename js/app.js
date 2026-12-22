@@ -108,7 +108,7 @@ function ponerFoto(contenedor, oferta) {
   const foto = document.createElement("img");
   foto.className = "foto";
   foto.alt = ""; // el nombre del producto ya está escrito al lado
-  foto.decoding = "async";
+  foto.decoding = "sync"; // aparece apenas llega
   foto.addEventListener("error", () => {
     foto.remove();
     contenedor.classList.remove("con-foto");

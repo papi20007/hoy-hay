@@ -42,7 +42,7 @@ npm run validar
 | `destacada` | `true` o `false`. Máximo 3 en `true` |
 | `precioAntes`, `precioOferta` | Opcionales. Números sin `$`: `4.5` |
 | `descuento` | Opcional. Texto corto para lo que no es porcentaje: `"2x1"`, `"Gratis"` |
-| `imagen` | Opcional. Guardala en `img/` y escribí `"img/pupusas.jpg"` |
+| `imagen` | Opcional. Guardala en `img/` y escribí `"img/pupusas.jpg"`, o usá un enlace `https://`. Las actuales son fotos ilustrativas de [Unsplash](https://unsplash.com/license). No usés logos ni fotos de los negocios sin permiso |
 | `zona` especial | `"Todo el país"` aparece en cualquier zona que elijan |
 | `ejemplo` | Opcional. `true` la marca como oferta de prueba |
 
