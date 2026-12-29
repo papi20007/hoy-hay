@@ -21,7 +21,7 @@ Si abrís `index.html` con doble clic no va a funcionar, porque el navegador no 
 
 ## El panel de administrador
 
-Está en <https://papi20007.github.io/hoy-hay/admin/>. Ahí agregás, editás y quitás ofertas, subís fotos y ves las visitas.
+Está en <https://hoyahorras.com/admin/>. Ahí agregás, editás y quitás ofertas, subís fotos y ves las visitas.
 
 Se entra con una clave de GitHub que creás vos, no con usuario y contraseña. GitHub la revisa cada vez que guardás, así que nadie puede cambiar las ofertas sin ella.
 
