@@ -403,3 +403,12 @@ dialog::backdrop { background: none; } /* el fondo oscuro lo pone .velo, para mo
 @media (prefers-contrast: more) {
   :root { --gris: #3C4046; --linea: #8A8E95; }
 }
+
+/* Celular acostado: tapa y botones más bajos, para que quepa el texto del detalle */
+@media (max-height: 520px) and (max-width: 759px) {
+  .tapa { height: 92px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; padding-block: 14px; }
+  .tapa .cifra { font-size: calc(3.5rem * max(var(--escala, 1), 0.5)); }
+  .cuerpo { padding-block: 14px; }
+  .acciones { padding-block: 8px; }
+  .acciones .boton { min-height: 44px; }
+}
