@@ -7,6 +7,12 @@ import { bancoDe, CATEGORIAS, MAXIMO_DESTACADAS, SIN_BANCO, TARJETAS, textoDescu
 import { revisarLista, revisarOferta } from "./revisar.js";
 import { claves, horaEnElSalvador } from "./visitas.js";
 
+// La clave solo se puede escribir en una conexión segura (o en tu computadora)
+if (!window.isSecureContext) {
+  location.replace(location.href.replace("http:", "https:"));
+  throw new Error("El panel solo funciona con https");
+}
+
 const $ = (id) => document.getElementById(id);
 const ARCHIVO = "data/ofertas.json";
 const ESTADOS = { todas: "Todas", vigente: "Vigentes", futura: "Por empezar", vencida: "Vencidas" };
