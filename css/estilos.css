@@ -15,7 +15,7 @@
 
   --lados: 20px;
   --alto-barra: calc(52px + env(safe-area-inset-top, 0px));
-  --alto-fichas: 60px; /* lo que queda fijo de los filtros al bajar */
+  --alto-fichas: 56px; /* lo que queda fijo de los filtros al bajar */
 
   --salida: cubic-bezier(0.23, 1, 0.32, 1);  /* arranca rápido y frena suave */
   --hoja: cubic-bezier(0.32, 0.72, 0, 1);    /* la curva de las hojas de iOS */
@@ -39,7 +39,8 @@ html {
   scroll-padding-top: calc(var(--alto-barra) + var(--alto-fichas) + 16px);
   scrollbar-gutter: stable; /* la página no brinca al abrir el detalle */
 }
-html.detalle-abierto { overflow: hidden; }
+html.detalle-abierto { overflow: hidden; scrollbar-gutter: auto; }
+html.detalle-abierto body { padding-right: var(--hueco, 0px); }
 
 body {
   background: var(--fondo);
@@ -160,8 +161,8 @@ h2 .tenue { display: block; }
 /* ---------- Buscador y filtros ---------- */
 .catalogo { padding-top: 40px; min-height: 100svh; } /* con pocos resultados, la página no brinca */
 .controles {
-  /* Al bajar, el buscador se esconde detrás de la barra y quedan las categorías */
-  position: sticky; top: calc(var(--alto-barra) - 58px); z-index: 9;
+  /* Al bajar, el buscador y las categorías se esconden detrás de la barra, y quedan los filtros */
+  position: sticky; top: calc(var(--alto-barra) - 109px); z-index: 9;
   padding-block: 10px; view-transition-name: controles;
 }
 /* Si estás buscando, el buscador se queda a la vista */
@@ -173,16 +174,17 @@ h2 .tenue { display: block; }
 .buscador:focus-within { outline: 3px solid var(--foco); outline-offset: 1px; }
 
 .fichas {
-  display: flex; gap: 8px; margin: 6px calc(var(--lados) * -1) -4px; padding: 4px var(--lados);
+  display: flex; gap: 8px; margin: 6px calc(var(--lados) * -1) 0; padding: 4px var(--lados);
   overflow-x: auto; scrollbar-width: none;
 }
 .fichas::-webkit-scrollbar { display: none; }
-.categorias { display: flex; gap: 8px; }
 .categorias button, .selector select { height: 40px; border-radius: 99px; background-color: var(--papel); font-size: 0.9375rem; font-weight: 500; }
 .categorias button { flex: none; padding-inline: 16px; transition: background-color 180ms ease, color 180ms ease, transform 140ms var(--salida); }
 .categorias button[aria-pressed="true"] { background-color: var(--tinta); color: #fff; }
+.filtros { margin-block: 0 -4px; }
+.limpiar { flex: none; height: 40px; padding-inline: 8px; font-size: 0.9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
-.selector { flex: none; }
+.selector { position: relative; flex: none; } /* relative: su etiqueta oculta no ensancha la página */
 .selector select {
   appearance: none; -webkit-appearance: none; border: 0; cursor: pointer;
   padding: 0 34px 0 16px; field-sizing: content;
@@ -196,7 +198,7 @@ h2 .tenue { display: block; }
 
 /* ---------- Hoy ---------- */
 .seccion { padding-top: 28px; }
-#hoy { scroll-margin-top: 42px; } /* al saltar a Hoy, el buscador se ve completo */
+#hoy { scroll-margin-top: 84px; } /* al saltar a Hoy, el buscador se ve completo */
 #semana { padding-top: 64px; }
 .resumen { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; color: var(--gris); }
 
@@ -261,31 +263,43 @@ dialog {
 dialog::backdrop { background: none; } /* el fondo oscuro lo pone .velo, para moverlo junto con la hoja */
 .velo { position: absolute; inset: 0; background: rgb(12 14 18 / 0.5); opacity: 0; }
 .hoja {
-  position: absolute; inset: auto 0 0; display: flex; flex-direction: column; max-height: 94dvh; overflow: hidden;
+  position: absolute; inset: auto 0 0; display: flex; flex-direction: column; max-height: 92dvh; overflow: hidden;
   border-radius: 28px 28px 0 0; background: var(--papel); transform: translateY(100%);
 }
-.tapa { position: relative; flex: none; padding: 34px 22px 26px; background: var(--color); color: #fff; touch-action: none; }
-.tapa::before { content: ""; position: absolute; top: 9px; left: calc(50% - 20px); width: 40px; height: 5px; border-radius: 9px; background: rgb(255 255 255 / 0.6); }
-.tapa .cuando { display: inline-block; }
-.tapa .cifra { margin: 26px 0 6px -0.03em; font-size: calc(clamp(6.5rem, 34vw, 9.5rem) * var(--escala, 1)); user-select: none; -webkit-user-select: none; }
-.cerrar { position: absolute; top: 18px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: rgb(0 0 0 / 0.22); color: #fff; }
-.cerrar:focus-visible { outline-color: #fff; }
 
-.cuerpo { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 22px 22px calc(22px + env(safe-area-inset-bottom, 0px)); }
-.cuerpo .foto { display: block; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 20px; border-radius: 16px; object-fit: cover; }
-.cuerpo h2 { font-size: 1.75rem; overflow-wrap: anywhere; }
+/* La tapa: foto con el descuento encima. Sin foto queda el color de la categoría */
+.tapa {
+  position: relative; flex: none; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+  height: clamp(150px, 27dvh, 230px); padding: 22px; overflow: hidden;
+  background: var(--color); color: #fff; touch-action: none;
+}
+.tapa .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+/* Sombra para que el número blanco se lea sobre cualquier foto */
+.tapa.con-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / 0.1) 30%, rgb(0 0 0 / 0.74)); }
+.tapa > :not(.foto) { position: relative; z-index: 1; }
+.tapa::before { content: ""; position: absolute; z-index: 1; top: 9px; left: calc(50% - 20px); width: 40px; height: 5px; border-radius: 9px; background: rgb(255 255 255 / 0.85); }
+.tapa .cifra { font-size: calc(5.25rem * max(var(--escala, 1), 0.5)); user-select: none; -webkit-user-select: none; }
+.cerrar { position: absolute; z-index: 2; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: rgb(0 0 0 / 0.5); color: #fff; }
+
+.cuerpo { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 22px; }
+.cuerpo h2 { font-size: 1.5rem; overflow-wrap: anywhere; }
 .lugar { margin-top: 4px; color: var(--gris); }
-.precio { margin-top: 14px; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; }
+.precio { margin-top: 12px; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; }
 .precio s { margin-left: 4px; font-size: 1.0625rem; font-weight: 400; color: var(--gris); }
-.descripcion { margin-top: 14px; max-width: 60ch; }
-.dias { margin: 20px -4px 0; }
-.dias span { justify-self: center; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font-size: 0.9375rem; color: var(--gris); }
+.descripcion { margin-top: 12px; max-width: 60ch; }
+.dias { margin: 18px -4px 0; max-width: 340px; }
+.dias span { justify-self: center; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font-size: 0.9375rem; color: var(--gris); }
 .dias .si { background: var(--color); color: #fff; font-weight: 600; }
-.cuerpo dl { margin-top: 6px; }
+.cuerpo dl { margin-top: 4px; }
 .cuerpo dt { margin-top: 14px; font-weight: 600; }
 .cuerpo dd { margin: 2px 0 0; color: #44484E; overflow-wrap: anywhere; }
 .cuerpo .nota { margin-top: 14px; }
-.acciones { display: grid; gap: 10px; margin-top: 22px; }
+/* Los botones quedan siempre a la vista; lo de arriba es lo que se desliza */
+.acciones {
+  flex: none; display: flex; flex-wrap: wrap; gap: 10px;
+  padding: 14px 22px calc(16px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linea);
+}
+.acciones .boton { flex: 1 1 auto; min-height: 48px; padding-inline: 18px; }
 
 /* ---------- Respuesta al toque y al mouse ---------- */
 .grande:active, .tarjeta:active, .fila:active { transform: scale(0.98); }
@@ -321,17 +335,23 @@ dialog::backdrop { background: none; } /* el fondo oscuro lo pone .velo, para mo
   .fila .cifra.larga { font-size: 1.125rem; }
   .tramos { margin-top: 0; }
 
-  .hoja { inset: 0; width: 520px; height: fit-content; max-height: min(90dvh, 860px); margin: auto; border-radius: 28px; }
-  .tapa { padding-top: 24px; touch-action: auto; }
+  /* En computadora: la foto a la izquierda y los datos a la derecha */
+  .hoja {
+    inset: 0; margin: auto; width: min(920px, 100vw - 64px); height: min(560px, 100dvh - 48px); max-height: none; border-radius: 28px;
+    display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 42fr) minmax(0, 58fr);
+  }
+  .tapa { grid-row: 1 / -1; height: auto; padding: 26px; touch-action: auto; }
   .tapa::before { display: none; }
-  .tapa .cifra { margin-top: 22px; font-size: calc(7.5rem * var(--escala, 1)); }
-  /* Los botones quedan siempre a la vista, aunque el texto sea largo */
-  .acciones { position: sticky; bottom: -22px; grid-template-columns: auto 1fr; margin: 8px -22px -22px; padding: 14px 22px 22px; background: var(--papel); }
-  .acciones .boton { padding-inline: 18px; }
+  .tapa .cifra { font-size: calc(6.5rem * max(var(--escala, 1), 0.45)); }
+  .cerrar { top: 16px; right: 16px; background: var(--suave); color: var(--tinta); }
+  .cuerpo { padding: 32px 32px 24px; }
+  .cuerpo h2 { padding-right: 44px; font-size: 1.75rem; }
+  .acciones { padding: 16px 32px 24px; }
 }
 @media (min-width: 1000px) {
   .carril { max-width: 1120px; margin-inline: auto; overflow: visible; }
   .carril > li { flex: 1 1 0; min-width: 0; }
+  .carril > li:only-child { flex: 0 1 540px; }
   .grande { height: 440px; padding: 26px; }
   .grande .cifra { font-size: calc(clamp(8.4rem, 13.5vw, 10rem) * var(--escala, 1)); }
 }

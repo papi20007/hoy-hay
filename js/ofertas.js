@@ -14,6 +14,14 @@ export const CATEGORIAS = {
   otros: "Otros",
 };
 
+// Con qué se paga para que valga la oferta
+export const TARJETAS = {
+  credito: "Tarjeta de crédito",
+  debito: "Tarjeta de débito",
+  puntos: "Puntos del banco",
+};
+export const SIN_BANCO = "Sin tarjeta"; // así se llaman en el filtro las que no piden banco
+
 export const MAXIMO_DESTACADAS = 3;
 
 // ---------- Orden ----------
@@ -41,20 +49,33 @@ export function ofertasDeLaSemana(ofertas, hoy) {
 }
 
 export function destacadasDeHoy(ofertas, hoy) {
-  const destacadas = ofertasDeHoy(ofertas, hoy).filter((oferta) => oferta.destacada);
-  return ordenar(destacadas).slice(0, MAXIMO_DESTACADAS);
+  const deHoy = ordenar(ofertasDeHoy(ofertas, hoy));
+  const elegidas = deHoy.filter((oferta) => oferta.destacada).slice(0, MAXIMO_DESTACADAS);
+  // Si hoy hay menos de 3, se completa con las de mayor descuento de otras categorías
+  const candidatas = deHoy.filter((oferta) => !oferta.destacada).sort((a, b) => porcentaje(b) - porcentaje(a));
+  for (const oferta of candidatas) {
+    if (elegidas.length === MAXIMO_DESTACADAS) break;
+    if (!elegidas.some((otra) => otra.categoria === oferta.categoria)) elegidas.push(oferta);
+  }
+  return elegidas;
 }
 
 // ---------- Buscador y filtros (se pueden combinar) ----------
 
-export function filtrar(ofertas, { texto = "", categoria = "todas", zona = "todas" } = {}) {
+export const bancoDe = (oferta) => oferta.banco ?? SIN_BANCO;
+
+export function filtrar(ofertas, filtros = {}) {
+  const { texto = "", categoria = "todas", zona = "todas", banco = "todos", tarjeta = "todas", descuento = 0 } = filtros;
   const palabras = sinTildes(texto).split(/\s+/).filter(Boolean);
 
   return ofertas.filter((oferta) => {
     if (categoria !== "todas" && oferta.categoria !== categoria) return false;
     // Las de "Todo el país" sirven en cualquier zona que elijan
     if (zona !== "todas" && ![zona, "Todo el país"].includes(oferta.zona)) return false;
-    const dondeBuscar = sinTildes(`${oferta.negocio} ${oferta.titulo} ${oferta.descripcion}`);
+    if (banco !== "todos" && bancoDe(oferta) !== banco) return false;
+    if (tarjeta !== "todas" && !oferta.tarjeta?.includes(tarjeta)) return false;
+    if (porcentaje(oferta) < descuento) return false;
+    const dondeBuscar = sinTildes(`${oferta.negocio} ${oferta.titulo} ${oferta.descripcion} ${oferta.banco ?? ""}`);
     return palabras.every((palabra) => dondeBuscar.includes(palabra));
   });
 }
@@ -74,6 +95,25 @@ export function textoDescuento(oferta) {
     texto = textoPrecio(precioOferta).replace(".00", "");
   }
   return texto === "100%" ? "Gratis" : texto;
+}
+
+// El descuento como número, para filtrar y comparar. "2x1" equivale a 50.
+// "Hasta 80%" cuenta como 0: solo unos productos llegan a ese descuento.
+export function porcentaje(oferta) {
+  const texto = textoDescuento(oferta);
+  if (texto === "Gratis") return 100;
+  if (texto === "2x1") return 50;
+  return Number(texto.match(/^(\d+(?:\.\d+)?)%/)?.[1] ?? 0);
+}
+
+// ["credito", "debito"] -> "Tarjeta de crédito o débito BAC"
+export function textoDePago({ banco, tarjeta = [] }) {
+  if (!banco) return "Con cualquier forma de pago";
+  if (tarjeta.includes("credito") && tarjeta.includes("debito")) return `Tarjeta de crédito o débito ${banco}`;
+  if (tarjeta.includes("credito")) return `Tarjeta de crédito ${banco}`;
+  if (tarjeta.includes("debito")) return `Tarjeta de débito ${banco}`;
+  if (tarjeta.includes("puntos")) return `Puntos ${banco}`;
+  return `Tarjeta ${banco}`;
 }
 
 // 1249.9 -> "$1,249.90"

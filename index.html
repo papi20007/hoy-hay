@@ -23,6 +23,8 @@
   <link rel="modulepreload" href="js/ofertas.js">
   <link rel="modulepreload" href="js/revisar.js">
   <link rel="modulepreload" href="js/hoja.js">
+  <link rel="modulepreload" href="js/visitas.js">
+  <link rel="modulepreload" href="js/config.js">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -79,12 +81,25 @@
               <span class="solo-lector">Buscar por negocio o producto</span>
               <input id="buscar" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" placeholder="Buscá un negocio o producto">
             </label>
-            <div class="fichas">
+            <div class="fichas categorias" id="categorias" role="group" aria-label="Categorías"></div>
+            <div class="fichas filtros" role="group" aria-label="Más filtros">
+              <label class="selector">
+                <span class="solo-lector">Banco</span>
+                <select id="banco"></select>
+              </label>
+              <label class="selector">
+                <span class="solo-lector">Forma de pago</span>
+                <select id="tarjeta"></select>
+              </label>
+              <label class="selector">
+                <span class="solo-lector">Descuento mínimo</span>
+                <select id="descuento"></select>
+              </label>
               <label class="selector">
                 <span class="solo-lector">Zona</span>
-                <select id="zona"><option value="todas">Todas las zonas</option></select>
+                <select id="zona"></select>
               </label>
-              <div class="categorias" id="categorias" role="group" aria-label="Categorías"></div>
+              <button class="limpiar quitar-filtros" id="limpiar" type="button" hidden>Quitar filtros</button>
             </div>
           </div>
         </div>
@@ -133,6 +148,7 @@
       <p>Página independiente. No es de los bancos ni de los negocios que menciona.</p>
       <p>Fotos ilustrativas de <a href="https://unsplash.com">Unsplash</a>. No muestran el producto exacto.</p>
       <p>Las fechas se calculan con la hora de El Salvador.</p>
+      <p>Contamos visitas de forma anónima, sin cookies ni datos personales.</p>
     </div>
   </footer>
 
@@ -140,12 +156,12 @@
   <dialog id="detalle" aria-labelledby="d-titulo">
     <div class="velo" id="velo"></div>
     <article class="hoja" id="hoja">
+      <button class="cerrar" id="cerrar" type="button" aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+      </button>
       <div class="tapa" id="tapa">
         <span class="cuando" id="d-vigencia"></span>
         <div id="d-cifra"></div>
-        <button class="cerrar" id="cerrar" type="button" aria-label="Cerrar">
-          <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
-        </button>
       </div>
       <div class="cuerpo" id="cuerpo">
         <h2 id="d-titulo"></h2>
@@ -155,17 +171,18 @@
         <div class="semana dias" id="d-dias" aria-hidden="true"></div>
         <dl>
           <dt>Cuándo vale</dt><dd id="d-cuando"></dd>
+          <dt>Con qué pagás</dt><dd id="d-pago"></dd>
           <dt>Condiciones</dt><dd id="d-condiciones"></dd>
           <dt>Verificada</dt><dd id="d-verificada"></dd>
         </dl>
         <p class="nota" id="d-ejemplo">Es una oferta de ejemplo: el negocio no existe.</p>
-        <div class="acciones">
+      </div>
+      <div class="acciones">
           <a class="boton" id="d-whatsapp" target="_blank" rel="noopener">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12.5v-10M6.5 5.8 10 2.5l3.5 3.3M4 9.5V15a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9.5"/></svg>
             Compartir por WhatsApp
           </a>
           <a class="boton claro" id="d-fuente" target="_blank" rel="noopener noreferrer">Ver la fuente original</a>
-        </div>
       </div>
     </article>
   </dialog>

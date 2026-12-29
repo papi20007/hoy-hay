@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es-SV">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Panel de Hoy hay</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <!-- Esta página maneja tu clave: solo puede correr su propio código y hablar con GitHub y el contador -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#F4F5F6">
+  <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script type="module" src="../js/admin.js"></script>
+</head>
+<body class="panel">
+
+  <!-- Entrar -->
+  <main class="entrada" id="entrada">
+    <h1>Tu panel.</h1>
+    <p class="nota">Aquí agregás y quitás ofertas, y ves cuánta gente entra. Solo funciona con tu clave de GitHub.</p>
+    <form id="form-entrar">
+      <label class="campo">Clave de GitHub
+        <input id="clave" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" placeholder="github_pat_…" required>
+      </label>
+      <label class="casilla"><input id="recordar" type="checkbox"> Recordarme en este dispositivo</label>
+      <p class="error" id="error-entrar" role="alert" hidden></p>
+      <button class="boton" type="submit">Entrar</button>
+    </form>
+    <details>
+      <summary>¿Cómo consigo la clave?</summary>
+      <ol>
+        <li>Con tu cuenta de GitHub abierta, entrá a <a id="crear-clave" target="_blank" rel="noopener noreferrer">crear una clave</a>.</li>
+        <li>En <b>Token name</b> escribí “Panel Hoy hay” y elegí cuándo vence.</li>
+        <li>En <b>Repository access</b> elegí <b>Only select repositories</b> y marcá <b>hoy-hay</b>.</li>
+        <li>En <b>Permissions</b> agregá <b>Contents</b> y ponelo en <b>Read and write</b>.</li>
+        <li>Tocá <b>Generate token</b>, copiá la clave y pegala aquí.</li>
+      </ol>
+      <p>No se la des a nadie: con ella se pueden cambiar las ofertas. Se queda en tu navegador y solo se le manda a GitHub.</p>
+    </details>
+    <p><a href="../">Volver a la página</a></p>
+  </main>
+
+  <!-- El panel -->
+  <div id="panel" hidden>
+    <header class="barra">
+      <div class="ancho">
+        <a class="marca" href="../">Hoy hay</a>
+        <nav aria-label="Secciones del panel">
+          <button type="button" data-vista="ofertas">Ofertas</button>
+          <button type="button" data-vista="visitas">Visitas</button>
+          <button type="button" id="salir">Salir</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="ancho">
+      <p class="aviso" id="aviso" role="status" hidden></p>
+
+      <section id="vista-ofertas">
+        <div class="cabeza">
+          <h1>Ofertas.</h1>
+          <button class="boton" id="agregar" type="button">Agregar oferta</button>
+        </div>
+        <div class="herramientas">
+          <label class="buscador">
+            <span class="solo-lector">Buscar oferta</span>
+            <input id="buscar" type="search" placeholder="Buscá por negocio o banco" autocomplete="off">
+          </label>
+          <div class="fichas categorias" id="estados" role="group" aria-label="Estado"></div>
+        </div>
+        <button class="boton claro" id="quitar-vencidas" type="button" hidden></button>
+        <ul class="lista" id="lista"></ul>
+        <p class="nota" id="lista-vacia" hidden>No hay ofertas así.</p>
+      </section>
+
+      <section id="vista-visitas" hidden>
+        <div class="cabeza">
+          <h1>Visitas.</h1>
+          <button class="boton claro" id="actualizar" type="button">Actualizar</button>
+        </div>
+        <dl class="numeros">
+          <div><dt>Personas hoy</dt><dd id="n-personas">–</dd></div>
+          <div><dt>Visitas hoy</dt><dd id="n-hoy">–</dd></div>
+          <div><dt>En esta hora</dt><dd id="n-hora">–</dd></div>
+          <div><dt>Visitas en total</dt><dd id="n-total">–</dd></div>
+        </dl>
+        <h2>Últimos 7 días</h2>
+        <table class="dias-visitas">
+          <thead><tr><th scope="col">Día</th><th scope="col">Personas</th><th scope="col">Visitas</th></tr></thead>
+          <tbody id="por-dia"></tbody>
+        </table>
+        <h2>Ofertas más abiertas</h2>
+        <p class="nota" id="estado-ofertas"></p>
+        <ol class="mas-abiertas" id="mas-abiertas"></ol>
+        <p class="nota">Son números aproximados. Una persona es un dispositivo por día. No se cuentan los dispositivos donde entraste a este panel, ni quien bloquea contadores.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Agregar o editar -->
+  <dialog id="editor" aria-labelledby="titulo-editor">
+    <form id="form-oferta" novalidate>
+      <header>
+        <h2 id="titulo-editor">Agregar oferta</h2>
+        <button class="cerrar" id="cancelar" type="button" aria-label="Cerrar">
+          <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+        </button>
+      </header>
+      <div class="campos">
+        <label class="campo">Negocio <input name="negocio" maxlength="80" required></label>
+        <label class="campo">Título <input name="titulo" maxlength="90" placeholder="Pizza, con tarjeta Promerica" required></label>
+        <label class="campo ancha">Descripción <textarea name="descripcion" rows="2" maxlength="300" required></textarea></label>
+        <label class="campo">Descuento <input name="descuento" maxlength="14" placeholder="25%, 2x1 o Gratis"></label>
+        <label class="campo">Categoría <select name="categoria" required></select></label>
+        <label class="campo">Precio antes, en $ <input name="precioAntes" inputmode="decimal" placeholder="Opcional"></label>
+        <label class="campo">Precio en oferta, en $ <input name="precioOferta" inputmode="decimal" placeholder="Opcional"></label>
+        <label class="campo">Banco <input name="banco" list="bancos" maxlength="40" placeholder="Vacío si no pide tarjeta"></label>
+        <datalist id="bancos"></datalist>
+        <fieldset class="campo"><legend>Con qué se paga</legend><div class="opciones" id="tarjetas"></div></fieldset>
+        <fieldset class="campo ancha"><legend>Qué días vale (sin marcar ninguno: todos los días)</legend><div class="opciones" id="dias"></div></fieldset>
+        <label class="campo">Empieza <input name="fechaInicio" type="date" required></label>
+        <label class="campo">Termina <input name="fechaFin" type="date" required></label>
+        <label class="campo">Zona <input name="zona" list="zonas" maxlength="60" required></label>
+        <datalist id="zonas"></datalist>
+        <label class="campo">Enlace donde la viste <input name="enlaceFuente" type="url" placeholder="https://…" required></label>
+        <label class="campo ancha">Condiciones <textarea name="condiciones" rows="3" maxlength="600" required></textarea></label>
+        <fieldset class="campo ancha">
+          <legend>Foto</legend>
+          <div class="foto-elegida"><img id="vista-foto" alt="Foto elegida" hidden><p class="nota" id="sin-foto">Sin foto: se ve el color de la categoría.</p></div>
+          <div class="botones-foto">
+            <label class="boton claro">Subir una foto <input id="archivo" class="solo-lector" type="file" accept="image/*"></label>
+            <button class="boton claro" id="ver-galeria" type="button" aria-expanded="false">Elegir de la galería</button>
+            <button class="boton claro" id="quitar-foto" type="button" hidden>Quitar foto</button>
+          </div>
+          <div class="galeria" id="galeria" hidden></div>
+          <input name="imagen" type="url" aria-label="Enlace de la foto" placeholder="O pegá el enlace de una foto: https://…">
+        </fieldset>
+        <label class="casilla ancha"><input name="destacada" type="checkbox"> Destacarla arriba (máximo 3)</label>
+      </div>
+      <footer class="pie">
+        <div class="error" id="error-oferta" role="alert" hidden></div>
+        <button class="boton claro peligro" id="eliminar" type="button">Eliminar</button>
+        <button class="boton" id="guardar" type="submit">Publicar</button>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -3,7 +3,7 @@
 Página con las ofertas de restaurantes y tiendas en El Salvador que se pueden usar hoy y esta semana.
 Está hecha con HTML, CSS y JavaScript, sin framework ni instalación de paquetes.
 
-> Las 18 ofertas son reales y se comprobaron el 22 de diciembre de 2026 en las páginas de los bancos que las publican. Todas vencen a más tardar el 31 de diciembre: hay que agregar nuevas para que la página no quede vacía.
+> Las 49 ofertas son reales y se comprobaron el 28 de diciembre de 2026 en las páginas de los bancos que las publican. Casi todas vencen a más tardar el 31 de diciembre: hay que agregar nuevas para que la página no quede vacía.
 >
 > Las 15 ofertas inventadas del principio están en `pruebas/ofertas-de-ejemplo.json`.
 
@@ -19,7 +19,26 @@ Después entrá a <http://localhost:5173>. Para apagarla: `Ctrl + C`.
 
 Si abrís `index.html` con doble clic no va a funcionar, porque el navegador no deja leer `ofertas.json` de esa forma.
 
-## Agregar una oferta
+## El panel de administrador
+
+Está en <https://papi20007.github.io/hoy-hay/admin/>. Ahí agregás, editás y quitás ofertas, subís fotos y ves las visitas.
+
+Se entra con una clave de GitHub que creás vos, no con usuario y contraseña. GitHub la revisa cada vez que guardás, así que nadie puede cambiar las ofertas sin ella.
+
+1. Entrá a [crear una clave](https://github.com/settings/personal-access-tokens/new) con tu cuenta de GitHub.
+2. En **Repository access** elegí **Only select repositories** y marcá solo `hoy-hay`.
+3. En **Permissions** agregá **Contents** y ponelo en **Read and write**.
+4. Tocá **Generate token**, copiá la clave y pegala en el panel.
+
+La clave se queda en tu navegador: hasta cerrar la pestaña, o hasta que toqués **Salir** si marcaste “Recordarme”. No la guardés en los archivos del proyecto. Si se te pierde, borrala en GitHub y creá otra.
+
+## Las visitas
+
+La página suma visitas en [Abacus](https://abacus.jasoncameron.dev), un contador gratuito, sin cookies ni datos personales. Cuenta visitas, personas por día (un dispositivo es una persona) y cuántas veces abren cada oferta.
+
+Son números aproximados: Abacus es público, así que alguien podría sumar visitas falsas, y no se cuenta a quien bloquea contadores. Tampoco se cuentan los dispositivos donde entraste al panel.
+
+## Agregar una oferta a mano
 
 1. Abrí `data/ofertas.json`, copiá una oferta completa y pegala en la lista. Entre una oferta y otra va una coma.
 2. Cambiá los datos y borrá la línea `"ejemplo": true` si la oferta es real.
@@ -42,6 +61,8 @@ npm run validar
 | `destacada` | `true` o `false`. Máximo 3 en `true` |
 | `precioAntes`, `precioOferta` | Opcionales. Números sin `$`: `4.5` |
 | `descuento` | Opcional. Texto corto para lo que no es porcentaje: `"2x1"`, `"Gratis"` |
+| `banco` | Opcional. El banco que da la oferta: `"Promerica"`. Sale solo en los filtros |
+| `tarjeta` | Opcional, junto con `banco`: `["credito", "debito"]` o `["puntos"]` |
 | `imagen` | Opcional. Guardala en `img/` y escribí `"img/pupusas.jpg"`, o usá un enlace `https://`. Las actuales son fotos ilustrativas de [Unsplash](https://unsplash.com/license). No usés logos ni fotos de los negocios sin permiso |
 | `zona` especial | `"Todo el país"` aparece en cualquier zona que elijan |
 | `ejemplo` | Opcional. `true` la marca como oferta de prueba |
@@ -70,5 +91,10 @@ Para actualizar las ofertas, cambiá `data/ofertas.json` en el repositorio: la p
 | `js/revisar.js` | Las reglas para saber si una oferta está bien escrita |
 | `js/hoja.js` | El detalle que sube y se arrastra |
 | `js/app.js` | Une todo y responde a los toques |
+| `js/visitas.js` | Suma las visitas |
+| `js/config.js` | El repositorio y el contador que se usan |
+| `admin/index.html`, `js/admin.js`, `css/admin.css` | El panel de administrador |
+| `js/github.js` | Lee y guarda las ofertas en GitHub |
+| `data/fotos.json` | Las fotos de la galería del panel |
 | `scripts/` | El servidor local y el validador |
-| `pruebas/` | Pruebas de fechas y del validador. Se corren con `npm test` |
+| `pruebas/` | Pruebas de fechas, filtros y del validador. Se corren con `npm test` |

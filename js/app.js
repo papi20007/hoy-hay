@@ -5,19 +5,23 @@ import {
   fechaLarga, fechasDeEstaSemana, hoyEnElSalvador, semanaDe, sinTildes, textoDeDias, textoDeRango, unirConY,
 } from "./fechas.js";
 import {
-  CATEGORIAS, destacadasDeHoy, filtrar, ofertasDeHoy, ofertasDeLaSemana, ordenar, textoDescuento, textoPrecio,
+  bancoDe, CATEGORIAS, destacadasDeHoy, filtrar, ofertasDeHoy, ofertasDeLaSemana, ordenar, porcentaje, SIN_BANCO,
+  TARJETAS, textoDePago, textoDescuento, textoPrecio,
 } from "./ofertas.js";
 import { revisarOferta } from "./revisar.js";
 import { crearHoja } from "./hoja.js";
+import { contarOferta, contarVisita } from "./visitas.js";
 
 const $ = (id) => document.getElementById(id);
 const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
+
+const SIN_FILTROS = { texto: "", categoria: "todas", zona: "todas", banco: "todos", tarjeta: "todas", descuento: 0 };
 
 // Lo que la página recuerda mientras está abierta
 const estado = {
   ofertas: [],
   hoy: hoyEnElSalvador(),
-  filtros: { texto: "", categoria: "todas", zona: "todas" },
+  filtros: { ...SIN_FILTROS },
   orden: "vence",
 };
 
@@ -231,9 +235,22 @@ function pintarFiltros(ofertas) {
     return boton;
   }));
 
-  const zonas = [...new Set(ofertas.map((oferta) => oferta.zona))].sort((a, b) => a.localeCompare(b, "es"));
-  if (!zonas.includes(estado.filtros.zona)) estado.filtros.zona = "todas";
-  $("zona").replaceChildren(new Option("Todas las zonas", "todas"), ...zonas.map((zona) => new Option(zona, zona)));
+  const sinRepetir = (lista) => [...new Set(lista)].sort((a, b) => a.localeCompare(b, "es"));
+  const bancos = sinRepetir(ofertas.map(bancoDe).filter((banco) => banco !== SIN_BANCO));
+  if (ofertas.some((oferta) => !oferta.banco)) bancos.push(SIN_BANCO);
+  const tarjetas = Object.keys(TARJETAS).filter((clave) => ofertas.some((oferta) => oferta.tarjeta?.includes(clave)));
+  const descuentos = [20, 30, 40, 50].filter((minimo) => ofertas.some((oferta) => porcentaje(oferta) >= minimo));
+
+  llenarSelector("banco", "Todos los bancos", bancos.map((banco) => [banco, banco]));
+  llenarSelector("tarjeta", "Forma de pago", tarjetas.map((clave) => [TARJETAS[clave], clave]));
+  llenarSelector("descuento", "Descuento", descuentos.map((minimo) => [`${minimo}% o más`, minimo]));
+  llenarSelector("zona", "Todas las zonas", sinRepetir(ofertas.map((oferta) => oferta.zona)).map((zona) => [zona, zona]));
+}
+
+function llenarSelector(campo, nombreDeTodos, opciones) {
+  // Si lo que estaba elegido ya no existe, vuelve a "todos"
+  if (!opciones.some(([, valor]) => valor === estado.filtros[campo])) estado.filtros[campo] = SIN_FILTROS[campo];
+  $(campo).replaceChildren(new Option(nombreDeTodos, SIN_FILTROS[campo]), ...opciones.map(([nombre, valor]) => new Option(nombre, valor)));
 }
 
 function pintarListas() {
@@ -241,14 +258,17 @@ function pintarListas() {
   const encontradas = ordenar(filtrar(ofertas, filtros), orden);
   const deHoy = ofertasDeHoy(encontradas, hoy);
   const deLaSemana = ofertasDeLaSemana(encontradas, hoy);
-  const hayFiltros = filtros.texto.trim() !== "" || filtros.categoria !== "todas" || filtros.zona !== "todas";
+  const hayFiltros = Object.keys(SIN_FILTROS).some((campo) => String(filtros[campo]).trim() !== String(SIN_FILTROS[campo]));
 
   // Los controles muestran siempre lo que está elegido
   for (const boton of $("categorias").children) {
     boton.setAttribute("aria-pressed", boton.dataset.categoria === filtros.categoria);
   }
-  $("zona").value = filtros.zona;
-  $("zona").classList.toggle("elegida", filtros.zona !== "todas");
+  for (const campo of ["banco", "tarjeta", "descuento", "zona"]) {
+    $(campo).value = filtros[campo];
+    $(campo).classList.toggle("elegida", filtros[campo] !== SIN_FILTROS[campo]);
+  }
+  $("limpiar").hidden = !hayFiltros;
 
   // Hoy
   $("lista-hoy").replaceChildren(...deHoy.map(crearTarjeta));
@@ -258,7 +278,7 @@ function pintarListas() {
     $("sin-hoy-titulo").textContent = hayFiltros ? "Hoy no hay nada así." : "Hoy no aplica ninguna.";
     $("sin-hoy-texto").textContent = deLaSemana.length > 0
       ? `Esta semana sí: mirá ${deLaSemana.length === 1 ? "la que aparece" : `las ${deLaSemana.length} que aparecen`} abajo.`
-      : "Probá con otra palabra, otra zona u otra categoría.";
+      : "Probá con otro banco, otra categoría u otra palabra.";
     $("sin-hoy").querySelector(".quitar-filtros").hidden = !hayFiltros;
   }
 
@@ -294,10 +314,12 @@ $("buscar").addEventListener("input", (evento) => {
   // En el celular el teclado tapa media pantalla: subimos los resultados para que se vean
   if ($("hoy").getBoundingClientRect().top > innerHeight / 3) $("hoy").scrollIntoView({ behavior: "instant" });
 });
-$("zona").addEventListener("change", (evento) => {
-  estado.filtros.zona = evento.target.value;
-  actualizarListas();
-});
+for (const campo of ["banco", "tarjeta", "descuento", "zona"]) {
+  $(campo).addEventListener("change", (evento) => {
+    estado.filtros[campo] = campo === "descuento" ? Number(evento.target.value) : evento.target.value;
+    actualizarListas();
+  });
+}
 $("orden").addEventListener("change", (evento) => {
   estado.orden = evento.target.value;
   actualizarListas();
@@ -308,12 +330,14 @@ $("categorias").addEventListener("click", (evento) => {
   estado.filtros.categoria = boton.dataset.categoria;
   actualizarListas();
 });
-document.querySelector(".quitar-filtros").addEventListener("click", () => {
-  estado.filtros = { texto: "", categoria: "todas", zona: "todas" };
-  $("buscar").value = "";
-  actualizarListas();
-  $("categorias").firstElementChild.focus({ preventScroll: true }); // el botón que tenía el foco ya no está
-});
+for (const boton of document.querySelectorAll(".quitar-filtros")) {
+  boton.addEventListener("click", () => {
+    estado.filtros = { ...SIN_FILTROS };
+    $("buscar").value = "";
+    actualizarListas();
+    $("categorias").firstElementChild.focus({ preventScroll: true }); // el botón que tenía el foco ya no está
+  });
+}
 $("ir-a-buscar").addEventListener("click", () => {
   if ($("contenido").hidden) return;
   $("buscar").focus({ preventScroll: true });
@@ -375,16 +399,19 @@ function mostrarDetalle(oferta, opciones) {
     return dia;
   }));
   $("d-cuando").textContent = `${textoDeDias(oferta)}, ${textoDeRango(oferta.fechaInicio, oferta.fechaFin)}.`;
+  $("d-pago").textContent = `${textoDePago(oferta)}.`;
   $("d-condiciones").textContent = oferta.condiciones;
   $("d-verificada").textContent = `El ${fechaLarga(oferta.fechaVerificada)}.`;
   $("d-ejemplo").hidden = !oferta.ejemplo;
   $("d-whatsapp").href = mensajeDeWhatsApp(oferta);
   $("d-fuente").href = oferta.enlaceFuente;
 
-  $("cuerpo").querySelector(".foto")?.remove();
-  ponerFoto($("cuerpo"), oferta);
-  $("cuerpo").scrollTop = 0;
+  $("tapa").querySelector(".foto")?.remove();
+  $("tapa").classList.remove("con-foto");
+  ponerFoto($("tapa"), oferta);
   hoja.abrir(opciones);
+  $("cuerpo").scrollTop = 0; // después de abrir: cerrada no se puede mover
+  contarOferta(oferta.id);
 }
 
 // ---------- Enlace directo: #oferta=id ----------
@@ -429,4 +456,7 @@ document.addEventListener("visibilitychange", () => {
   pintarTodo();
 });
 
-if (location.protocol !== "file:") cargar();
+if (location.protocol !== "file:") {
+  cargar();
+  contarVisita();
+}

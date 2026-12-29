@@ -61,6 +61,8 @@ export function crearHoja({ dialogo, hoja, velo, tapa, alCerrar }) {
 
   function abrir({ sinAnimar = false } = {}) {
     if (!dialogo.open) {
+      // Al quitar la barra de scroll queda un hueco del mismo ancho, para que la página no brinque
+      document.documentElement.style.setProperty("--hueco", `${innerWidth - document.body.offsetWidth}px`);
       dialogo.showModal();
       document.documentElement.classList.add("detalle-abierto"); // la página de atrás no se mueve
     }
@@ -101,7 +103,7 @@ export function crearHoja({ dialogo, hoja, velo, tapa, alCerrar }) {
   // ---------- Arrastrar (solo en celular) ----------
 
   tapa.addEventListener("pointerdown", (evento) => {
-    if (!esCelular.matches || agarre || evento.target.closest("button")) return;
+    if (!esCelular.matches || agarre) return;
     cancelAnimationFrame(cuadro); // se puede agarrar aunque venga en movimiento
     tapa.setPointerCapture(evento.pointerId);
     agarre = {

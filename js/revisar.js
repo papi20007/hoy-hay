@@ -2,7 +2,7 @@
 // Las usan el validador (npm run validar) y la página, que esconde las que vienen mal.
 
 import { DIAS, esFechaValida, sinTildes } from "./fechas.js";
-import { CATEGORIAS, MAXIMO_DESTACADAS } from "./ofertas.js";
+import { CATEGORIAS, MAXIMO_DESTACADAS, TARJETAS } from "./ofertas.js";
 
 const TEXTOS_OBLIGATORIOS = ["id", "negocio", "titulo", "descripcion", "categoria", "tipo",
   "fechaInicio", "fechaFin", "zona", "condiciones", "enlaceFuente", "fechaVerificada"];
@@ -76,8 +76,16 @@ export function revisarOferta(oferta) {
   if (Number.isFinite(oferta.precioAntes) && Number.isFinite(oferta.precioOferta) && oferta.precioOferta >= oferta.precioAntes) {
     errores.push('"precioOferta" tiene que ser menor que "precioAntes"');
   }
-  for (const campo of ["descuento", "imagen"]) {
+  for (const campo of ["descuento", "imagen", "banco"]) {
     if (!falta(oferta[campo]) && !esTexto(oferta[campo])) errores.push(`"${campo}" tiene que ser un texto`);
+  }
+  if (esTexto(oferta.imagen) && !/^(https:\/\/|img\/)/.test(oferta.imagen)) {
+    errores.push('"imagen" tiene que empezar con https:// o con img/');
+  }
+  if (!falta(oferta.tarjeta)) {
+    const valida = Array.isArray(oferta.tarjeta) && oferta.tarjeta.every((una) => Object.hasOwn(TARJETAS, una));
+    if (!valida) errores.push(`"tarjeta" es una lista con: ${Object.keys(TARJETAS).join(", ")}`);
+    else if (oferta.tarjeta.length > 0 && !esTexto(oferta.banco)) errores.push('dice qué "tarjeta" pide, pero no de qué "banco"');
   }
   return errores;
 }
@@ -85,8 +93,7 @@ export function revisarOferta(oferta) {
 // Cosas que no rompen la página, pero conviene ver
 export function avisosDeOferta(oferta) {
   const avisos = [];
-  const hayPrecios = Number.isFinite(oferta.precioAntes) && Number.isFinite(oferta.precioOferta);
-  if (!esTexto(oferta.descuento) && !hayPrecios) {
+  if (!esTexto(oferta.descuento) && !Number.isFinite(oferta.precioOferta)) {
     avisos.push('no tiene "descuento" ni "precioOferta": en grande va a decir solo "Oferta"');
   }
   if (esTexto(oferta.descuento) && oferta.descuento.length > 14) {

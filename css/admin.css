@@ -1,0 +1,95 @@
+/* Estilos del panel. Los colores, botones y barra vienen de estilos.css */
+
+.panel h1 { max-width: none; min-height: 0; font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); animation: none; }
+.panel h2 { font-size: 1.375rem; }
+.panel .marca { animation: none; }
+.panel button:disabled { opacity: 0.55; cursor: default; }
+.error { color: var(--urgente); font-weight: 500; white-space: pre-line; }
+
+/* ---------- Entrar ---------- */
+.entrada { max-width: 460px; margin-inline: auto; padding: 12vh var(--lados) 48px; }
+.entrada h1 + .nota { margin-top: 10px; }
+.entrada form { display: grid; gap: 14px; margin-block: 28px; }
+.entrada details { margin-bottom: 24px; padding: 14px 18px; border-radius: 16px; background: var(--papel); }
+.entrada summary { cursor: pointer; font-weight: 600; }
+.entrada ol { display: grid; gap: 8px; margin-top: 12px; padding-left: 1.3em; }
+.entrada details p { margin-top: 12px; color: var(--gris); }
+
+/* ---------- Campos ---------- */
+.campo { display: grid; align-content: start; gap: 6px; min-width: 0; padding: 0; border: 0; font-size: 0.9375rem; font-weight: 600; }
+.campo legend { margin-bottom: 6px; padding: 0; }
+.campo input:not([type="checkbox"], [type="file"]), .campo textarea, .campo select {
+  width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid #8B9097; border-radius: 12px;
+  background: var(--papel); color: var(--tinta); font: 400 1rem/1.4 Inter, system-ui, sans-serif;
+}
+.campo textarea { resize: vertical; }
+.campo ::placeholder { color: #6A6F76; opacity: 1; }
+.casilla { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.casilla input { width: 20px; height: 20px; accent-color: var(--tinta); }
+
+.opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.ficha { position: relative; display: grid; place-items: center; min-height: 44px; padding-inline: 16px; border-radius: 99px; background: var(--suave); font-weight: 500; cursor: pointer; }
+.ficha input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.ficha:has(:checked) { background: var(--tinta); color: #fff; }
+.ficha:has(:focus-visible) { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+/* ---------- Panel ---------- */
+.barra nav button { min-height: 44px; padding-inline: 10px; font-size: 0.9375rem; font-weight: 500; color: var(--gris); }
+.barra nav button[aria-current] { color: var(--tinta); font-weight: 700; }
+#panel > main { padding-block: 28px 72px; }
+.aviso { margin-bottom: 20px; padding: 14px 18px; border-radius: 16px; background: var(--papel); font-weight: 500; }
+.cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+#quitar-vencidas { margin-top: 10px; }
+
+.lista { margin-top: 16px; border-radius: 22px; background: var(--papel); overflow: hidden; }
+.lista li + li { border-top: 1px solid var(--linea); }
+.renglon { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; padding: 12px 16px; text-align: left; }
+.mini { width: 56px; height: 56px; border-radius: 12px; background: var(--color); overflow: hidden; }
+.mini img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.textos { display: grid; gap: 1px; overflow-wrap: anywhere; }
+.textos small { color: var(--gris); font-size: 0.9375rem; }
+.monto { max-width: 7ch; color: var(--color); font-size: 1.125rem; font-weight: 700; text-align: right; }
+@media (hover: hover) and (pointer: fine) { .renglon:hover { background: #FAFAFB; } }
+
+/* ---------- Editor ---------- */
+#editor form { display: flex; flex-direction: column; height: 100%; background: var(--papel); }
+#editor::backdrop { background: rgb(12 14 18 / 0.5); }
+#editor header { position: relative; flex: none; padding: 20px 72px 14px 22px; }
+#editor .cerrar { background: var(--suave); color: var(--tinta); }
+.campos { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 18px; align-content: start; padding: 6px 22px 24px; }
+.pie { flex: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 22px calc(16px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linea); color: var(--tinta); font-size: 1rem; }
+.pie .error { flex: 0 0 100%; max-height: 24vh; overflow-y: auto; }
+.pie #guardar { margin-left: auto; }
+.boton.peligro { color: var(--urgente); }
+
+.foto-elegida img { display: block; width: 100%; max-width: 360px; aspect-ratio: 3 / 2; border-radius: 16px; object-fit: cover; background: var(--suave); }
+.botones-foto { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 10px; }
+.botones-foto .boton { position: relative; min-height: 44px; padding-inline: 18px; font-size: 0.9375rem; cursor: pointer; }
+.botones-foto .boton:has(:focus-visible) { outline: 3px solid var(--foco); outline-offset: 2px; }
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; max-height: 300px; margin-bottom: 10px; padding: 4px; overflow-y: auto; }
+.galeria button { padding: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 3 / 2; background: var(--suave); }
+.galeria img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Visitas ---------- */
+.numeros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.numeros div { padding: 18px 20px; border-radius: 22px; background: var(--papel); }
+.numeros dt { color: var(--gris); font-size: 0.9375rem; }
+.numeros dd { margin: 4px 0 0; font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+#vista-visitas h2 { margin: 40px 0 12px; }
+.dias-visitas { width: 100%; border-collapse: collapse; border-radius: 22px; background: var(--papel); font-variant-numeric: tabular-nums; }
+.dias-visitas th, .dias-visitas td { padding: 12px 16px; text-align: left; font-weight: 400; }
+.dias-visitas thead th { color: var(--gris); font-size: 0.875rem; }
+.dias-visitas tbody tr { border-top: 1px solid var(--linea); }
+.con-barra { width: 46%; }
+.barrita { display: block; height: 6px; margin-top: 5px; border-radius: 0 4px 4px 0; background: #1360D4; }
+.mas-abiertas { display: grid; gap: 1px; margin: 12px 0 28px; padding: 0; list-style: none; border-radius: 22px; background: var(--papel); overflow: hidden; }
+.mas-abiertas li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 18px; }
+.mas-abiertas li + li { border-top: 1px solid var(--linea); }
+
+@media (min-width: 760px) {
+  .numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #editor { inset: 0; width: min(780px, 100vw - 48px); height: min(860px, 100dvh - 48px); margin: auto; border-radius: 28px; }
+  .campos { grid-template-columns: 1fr 1fr; column-gap: 16px; padding-inline: 32px; }
+  .campos .ancha { grid-column: 1 / -1; }
+  #editor header, .pie { padding-inline: 32px; }
+}
