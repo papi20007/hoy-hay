@@ -21,7 +21,9 @@ Si abrís `index.html` con doble clic no va a funcionar, porque el navegador no 
 
 ## El panel de administrador
 
-Está en <https://hoyahorras.com/admin/>. Ahí agregás, editás y quitás ofertas, subís fotos y ves las visitas.
+Está en <https://hoyahorras.com/admin/>. Ahí revisás lo que encuentra el agente, agregás, editás y quitás ofertas, cambiás sus fotos y ves las visitas.
+
+Nada se publica sin que lo veás antes: primero sale la vista previa y ahí le das **Publicar**, **Editar** o **Descartar**. En tu computadora también podés abrirlo en <http://localhost:5173/admin/>, con `npm start`; guarda en la página real.
 
 Se entra con una clave de GitHub que creás vos, no con usuario y contraseña. GitHub la revisa cada vez que guardás, así que nadie puede cambiar las ofertas sin ella.
 
@@ -34,7 +36,9 @@ La clave se queda en tu navegador: hasta cerrar la pestaña, o hasta que toqués
 
 ## El agente que actualiza las ofertas
 
-Una tarea programada en la app de Claude revisa una vez al día las páginas oficiales de los bancos y de algunos negocios (Papa John's, China Wok, Siman y Omnisport), agrega ofertas nuevas y quita las vencidas. Publica con `scripts/publicar-ofertas.js`, que rechaza fuentes no permitidas, fotos que no sean de `data/fotos.json` y cambios demasiado grandes. No toca las ofertas que agregaste de otras fuentes.
+Una tarea programada en la app de Claude revisa una vez al día las páginas oficiales de los bancos y de algunos negocios (Papa John's, China Wok, Siman y Omnisport), y quita las ofertas vencidas o terminadas. Las nuevas y las correcciones no las publica: las deja en `data/pendientes.json` y te salen en **Revisar**, en el panel. Las que descartás o eliminás quedan anotadas ahí mismo para que no las vuelva a proponer.
+
+Guarda con `scripts/publicar-ofertas.js`, que rechaza fuentes no permitidas, fotos que no sean de `data/fotos.json` y cambios demasiado grandes. No toca las ofertas que agregaste de otras fuentes.
 
 ## Las visitas
 
@@ -97,6 +101,7 @@ Para actualizar las ofertas, cambiá `data/ofertas.json` en el repositorio: la p
 | `js/app.js` | Une todo y responde a los toques |
 | `js/visitas.js` | Suma las visitas |
 | `js/config.js` | El repositorio y el contador que se usan |
+| `data/pendientes.json` | Lo que espera tu visto bueno y lo que ya descartaste |
 | `admin/index.html`, `js/admin.js`, `css/admin.css` | El panel de administrador |
 | `js/github.js` | Lee y guarda las ofertas en GitHub |
 | `data/fotos.json` | Las fotos de la galería del panel |

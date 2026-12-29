@@ -20,7 +20,7 @@
   <!-- Entrar -->
   <main class="entrada" id="entrada">
     <h1>Tu panel.</h1>
-    <p class="nota">Aquí agregás y quitás ofertas, y ves cuánta gente entra. Solo funciona con tu clave de GitHub.</p>
+    <p class="nota">Aquí revisás, editás y publicás ofertas, y ves cuánta gente entra. Solo funciona con tu clave de GitHub.</p>
     <form id="form-entrar">
       <label class="campo">Clave de GitHub
         <input id="clave" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" placeholder="github_pat_…" required>
@@ -49,6 +49,7 @@
       <div class="ancho">
         <a class="marca" href="../" aria-label="Hoy Ahorras, ver la página"><img class="logo-pin" src="../img/logo-pin.png" width="112" height="144" alt=""><img class="logo-letras" src="../img/logo-letras.png" width="520" height="55" alt="Hoy Ahorras"></a>
         <nav aria-label="Secciones del panel">
+          <button type="button" data-vista="revisar" id="pestana-revisar">Revisar</button>
           <button type="button" data-vista="ofertas">Ofertas</button>
           <button type="button" data-vista="visitas">Visitas</button>
           <button type="button" id="salir">Salir</button>
@@ -58,6 +59,15 @@
 
     <main class="ancho">
       <p class="aviso" id="aviso" role="status" hidden></p>
+
+      <section id="vista-revisar" hidden>
+        <div class="cabeza">
+          <h1>Por revisar.</h1>
+          <button class="boton claro" id="publicar-todas" type="button" hidden>Publicar todas</button>
+        </div>
+        <p class="nota" id="nota-revisar"></p>
+        <ul class="lista" id="lista-revisar"></ul>
+      </section>
 
       <section id="vista-ofertas">
         <div class="cabeza">
@@ -109,7 +119,9 @@
           <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
         </button>
       </header>
-      <div class="campos">
+      <!-- Vista previa: así se ve antes de dar el visto bueno -->
+      <div class="previa" id="previa" hidden></div>
+      <div class="campos" id="campos">
         <label class="campo">Negocio <input name="negocio" maxlength="80" required></label>
         <label class="campo">Título <input name="titulo" maxlength="90" placeholder="Pizza, con tarjeta Promerica" required></label>
         <label class="campo ancha">Descripción <textarea name="descripcion" rows="2" maxlength="300" required></textarea></label>
@@ -143,7 +155,8 @@
       <footer class="pie">
         <div class="error" id="error-oferta" role="alert" hidden></div>
         <button class="boton claro peligro" id="eliminar" type="button">Eliminar</button>
-        <button class="boton" id="guardar" type="submit">Publicar</button>
+        <button class="boton claro" id="editar" type="button" hidden>Editar</button>
+        <button class="boton" id="guardar" type="submit">Ver cómo queda</button>
       </footer>
     </form>
   </dialog>

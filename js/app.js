@@ -9,6 +9,7 @@ import {
   TARJETAS, textoDePago, textoDescuento, textoPrecio,
 } from "./ofertas.js";
 import { revisarOferta } from "./revisar.js";
+import { crearCifra } from "./cifra.js";
 import { crearHoja } from "./hoja.js";
 import { contarOferta, contarVisita } from "./visitas.js";
 
@@ -68,30 +69,6 @@ function mostrarMensaje(titular, titulo, texto, sePuedeReintentar) {
 // ---------- Piezas que se repiten ----------
 
 const copiarMolde = (id) => $(id).content.firstElementChild.cloneNode(true);
-
-// El descuento en grande. Los porcentajes llevan "% menos" al lado del número.
-function crearCifra(oferta) {
-  const texto = textoDescuento(oferta);
-  const esPorcentaje = /^\d+%$/.test(texto);
-  const cifra = document.createElement("span");
-  cifra.className = "cifra";
-  cifra.append(esPorcentaje ? texto.slice(0, -1) : texto);
-
-  if (esPorcentaje) {
-    const lado = document.createElement("span");
-    lado.className = "lado";
-    const signo = document.createElement("b");
-    signo.textContent = "%";
-    const menos = document.createElement("i");
-    menos.textContent = " menos";
-    lado.append(signo, menos);
-    cifra.append(lado);
-  }
-  // Los textos largos, como "Gratis", se achican para caber
-  const letras = esPorcentaje ? texto.length + 0.2 : texto.length;
-  cifra.style.setProperty("--escala", Math.min(1, 3.2 / letras).toFixed(2));
-  return cifra;
-}
 
 // En la agenda va más corto: "−25%"
 function crearCifraCorta(oferta) {

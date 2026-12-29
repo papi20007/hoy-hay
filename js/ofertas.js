@@ -80,6 +80,20 @@ export function filtrar(ofertas, filtros = {}) {
   });
 }
 
+// ---------- Comparar dos versiones de una oferta ----------
+
+// Los campos que cambian la promoción. Los demás son redacción o presentación
+export const DATOS_DE_LA_PROMO = ["descuento", "precioAntes", "precioOferta", "tipo", "dias", "fechaInicio", "fechaFin",
+  "zona", "condiciones", "banco", "tarjeta"];
+
+// Nombres de los campos que no son iguales. La fecha de verificación no cuenta
+export function camposDistintos(una, otra) {
+  const valor = (oferta, campo) => JSON.stringify(campo === "dias" ? oferta.dias?.map(sinTildes) : oferta[campo]);
+  const campos = new Set([...Object.keys(una), ...Object.keys(otra)]);
+  campos.delete("fechaVerificada");
+  return [...campos].filter((campo) => valor(una, campo) !== valor(otra, campo));
+}
+
 // ---------- Descuento ----------
 
 // Usa el campo "descuento" si existe ("2x1", "Gratis").

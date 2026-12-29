@@ -125,3 +125,15 @@ export function revisarLista(ofertas) {
   }
   return errores;
 }
+
+// Revisa data/pendientes.json: lo que espera el visto bueno y lo que ya se descartó
+export function revisarCola(cola) {
+  if (!Array.isArray(cola?.pendientes) || !Array.isArray(cola?.descartadas)) {
+    return ['pendientes.json tiene que llevar dos listas: "pendientes" y "descartadas"'];
+  }
+  const errores = revisarLista(cola.pendientes.map((oferta) => ({ ...oferta, destacada: false })));
+  for (const una of cola.descartadas) {
+    if (!esTexto(una?.id) || !esFechaValida(una?.fechaFin)) errores.push('cada descartada necesita "id" y "fechaFin"');
+  }
+  return errores;
+}

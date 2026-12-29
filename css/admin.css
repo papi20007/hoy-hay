@@ -33,7 +33,7 @@
 .ficha:has(:focus-visible) { outline: 3px solid var(--foco); outline-offset: 2px; }
 
 /* ---------- Panel ---------- */
-.barra nav button { min-height: 44px; padding-inline: 10px; font-size: 0.9375rem; font-weight: 500; color: var(--gris); }
+.barra nav button { white-space: nowrap; min-height: 44px; padding-inline: 10px; font-size: 0.9375rem; font-weight: 500; color: var(--gris); }
 .barra nav button[aria-current] { color: var(--tinta); font-weight: 700; }
 #panel > main { padding-block: 28px 72px; }
 .aviso { margin-bottom: 20px; padding: 14px 18px; border-radius: 16px; background: var(--papel); font-weight: 500; }
@@ -92,3 +92,16 @@
   .campos .ancha { grid-column: 1 / -1; }
   #editor header, .pie { padding-inline: 32px; }
 }
+
+/* ---------- Vista previa ---------- */
+.campos[hidden], .previa[hidden] { display: none; }
+.previa { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 24px; align-content: start; padding: 6px 22px 24px; }
+.marco { display: grid; align-content: start; gap: 12px; justify-items: start; }
+.previa .tarjeta { width: 100%; height: auto; background: var(--papel); box-shadow: 0 0 0 1px var(--linea); animation: none; }
+.previa .tarjeta:active { transform: none; }
+.cambiar-foto { min-height: 44px; padding-inline: 18px; font-size: 0.9375rem; }
+.datos-previa { margin: 0; overflow-wrap: anywhere; }
+.datos-previa dt { font-weight: 600; }
+.datos-previa dd { margin: 2px 0 16px; color: var(--gris); white-space: pre-line; }
+.datos-previa a { display: inline-block; padding-block: 10px; }
+@media (min-width: 760px) { .previa { grid-template-columns: 340px minmax(0, 1fr); gap: 32px; padding-inline: 32px; } }

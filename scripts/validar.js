@@ -4,7 +4,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { estadoDeOferta, hoyEnElSalvador } from "../js/fechas.js";
-import { avisosDeOferta, revisarLista } from "../js/revisar.js";
+import { avisosDeOferta, revisarCola, revisarLista } from "../js/revisar.js";
 
 const RAIZ = path.resolve(import.meta.dirname, "..");
 // Se puede revisar otro archivo: node scripts/validar.js otro.json
@@ -24,6 +24,15 @@ try {
 }
 
 const errores = revisarLista(ofertas);
+if (!process.argv[2]) {
+  // Lo que espera el visto bueno también tiene que estar bien escrito
+  try {
+    const cola = JSON.parse(readFileSync(path.join(RAIZ, "data", "pendientes.json"), "utf8").replace(/^\uFEFF/, ""));
+    errores.push(...revisarCola(cola).map((error) => `Por revisar: ${error}`));
+  } catch (error) {
+    errores.push(`No se pudo leer data/pendientes.json: ${error.message}`);
+  }
+}
 if (errores.length > 0) {
   terminarConError(`Hay ${errores.length} ${errores.length === 1 ? "error" : "errores"} por corregir:\n${errores.map((e) => `  - ${e}`).join("\n")}`);
 }
