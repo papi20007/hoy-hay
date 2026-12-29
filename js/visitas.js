@@ -1,7 +1,7 @@
 // Cuenta visitas de forma anónima: solo suma números, no guarda quién entró.
 // El panel de administrador lee esos mismos números.
 
-import { CONTADOR, ESPACIO } from "./config.js";
+import { CONTADOR, DIRECCIONES, ESPACIO } from "./config.js";
 import { hoyEnElSalvador } from "./fechas.js";
 
 // Los nombres de cada contador. El servicio acepta hasta 64 letras
@@ -28,7 +28,7 @@ function guardar(almacen, clave, valor) {
 // No se cuentan las pruebas en la computadora, los robots, el administrador
 // ni quien pidió en su navegador que no lo midan
 function seCuenta() {
-  return location.hostname.endsWith(".github.io")
+  return DIRECCIONES.includes(location.hostname)
     && !navigator.webdriver
     && !navigator.globalPrivacyControl
     && leer("localStorage", "hoyhay-no-contar") !== "si";

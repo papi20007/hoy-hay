@@ -2,7 +2,6 @@
 
 .panel h1 { max-width: none; min-height: 0; font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); animation: none; }
 .panel h2 { font-size: 1.375rem; }
-.panel .marca { animation: none; }
 .panel button:disabled { opacity: 0.55; cursor: default; }
 .error { color: var(--urgente); font-weight: 500; white-space: pre-line; }
 
@@ -30,7 +29,7 @@
 .opciones { display: flex; flex-wrap: wrap; gap: 8px; }
 .ficha { position: relative; display: grid; place-items: center; min-height: 44px; padding-inline: 16px; border-radius: 99px; background: var(--suave); font-weight: 500; cursor: pointer; }
 .ficha input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.ficha:has(:checked) { background: var(--tinta); color: #fff; }
+.ficha:has(:checked) { background: var(--marca); color: #fff; }
 .ficha:has(:focus-visible) { outline: 3px solid var(--foco); outline-offset: 2px; }
 
 /* ---------- Panel ---------- */

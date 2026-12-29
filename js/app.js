@@ -38,7 +38,7 @@ async function cargar() {
     estado.ofertas = datos.filter(estaBienEscrita).filter(esLaPrimeraConEseId);
   } catch (error) {
     console.error("No se cargaron las ofertas:", error);
-    mostrarMensaje("Hoy hay", "No pudimos cargar las ofertas.", "Revisá tu conexión y volvé a intentar.", true);
+    mostrarMensaje("Hoy Ahorras", "No pudimos cargar las ofertas.", "Revisá tu conexión y volvé a intentar.", true);
     return;
   }
   pintarTodo();

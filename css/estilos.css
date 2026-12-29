@@ -1,4 +1,4 @@
-/* Hoy hay: estilos de toda la página.
+/* Hoy Ahorras: estilos de toda la página.
    Orden: valores, base, barra, portada, destacadas, controles, Hoy, Esta semana, detalle,
    computadora, movimiento. Se escribe primero para celular. */
 
@@ -12,6 +12,7 @@
   --suave: #E6E8EB;
   --urgente: #C9201A;
   --foco: #1667E0;
+  --marca: #0146AB; /* el azul del logo, para botones y lo que está elegido */
 
   --lados: 20px;
   --alto-barra: calc(52px + env(safe-area-inset-top, 0px));
@@ -80,7 +81,7 @@ h2 .tenue { display: block; }
 .boton {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
   min-height: 50px; padding-inline: 24px; border-radius: 99px;
-  background: var(--tinta); color: #fff; font-weight: 600; text-decoration: none;
+  background: var(--marca); color: #fff; font-weight: 600; text-decoration: none;
   transition: transform 140ms var(--salida);
 }
 .boton.claro { background: var(--suave); color: var(--tinta); }
@@ -100,9 +101,11 @@ h2 .tenue { display: block; }
 .barra { position: sticky; top: 0; z-index: 10; padding-top: env(safe-area-inset-top, 0px); view-transition-name: barra; }
 .barra .ancho { display: flex; align-items: center; height: 52px; }
 .marca {
-  display: grid; align-items: center; min-height: 44px; margin-right: auto;
-  font-size: min(1.0625rem, 5.4vw); font-weight: 700; letter-spacing: -0.015em; text-decoration: none;
+  display: flex; align-items: center; gap: 8px; flex: none; min-height: 44px; margin-right: auto;
 }
+.logo-pin { display: block; width: auto; height: 34px; }
+.logo-letras { display: block; width: 116px; height: auto; }
+@media (max-width: 379px) { .logo-letras { display: none; } } /* no cabe: queda solo el pin */
 .barra a { white-space: nowrap; }
 .barra nav { display: flex; }
 /* El tope en vw evita que la barra se desborde cuando alguien usa letra grande */
@@ -180,7 +183,7 @@ h2 .tenue { display: block; }
 .fichas::-webkit-scrollbar { display: none; }
 .categorias button, .selector select { height: 40px; border-radius: 99px; background-color: var(--papel); font-size: 0.9375rem; font-weight: 500; }
 .categorias button { flex: none; padding-inline: 16px; transition: background-color 180ms ease, color 180ms ease, transform 140ms var(--salida); }
-.categorias button[aria-pressed="true"] { background-color: var(--tinta); color: #fff; }
+.categorias button[aria-pressed="true"] { background-color: var(--marca); color: #fff; }
 .filtros { margin-block: 0 -4px; }
 .limpiar { flex: none; height: 40px; padding-inline: 8px; font-size: 0.9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
@@ -191,7 +194,7 @@ h2 .tenue { display: block; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235F636A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 14px center;
 }
-.selector select.elegida { box-shadow: inset 0 0 0 2px var(--tinta); }
+.selector select.elegida { box-shadow: inset 0 0 0 2px var(--marca); }
 .selector.simple select { background-color: transparent; padding-inline: 0 20px; background-position: right 0 center; }
 /* iOS acerca la página si el texto de un control mide menos de 16px */
 @media (pointer: coarse) { .selector select { font-size: 1rem; } }
@@ -228,7 +231,7 @@ h2 .tenue { display: block; }
 }
 .encabezado .semana div { display: grid; justify-items: center; gap: 3px; font-size: 0.8125rem; color: var(--gris); }
 .encabezado b { display: grid; place-items: center; width: min(2em, 100%); aspect-ratio: 1; border-radius: 50%; font-size: 1rem; font-weight: 600; color: var(--tinta); }
-.encabezado .es-hoy b { background: var(--tinta); color: #fff; }
+.encabezado .es-hoy b { background: var(--marca); color: #fff; }
 .encabezado .paso b { color: #6C7077; font-weight: 400; }
 
 .fila { position: relative; display: block; width: 100%; padding: 16px 14px; text-align: left; transition: transform 160ms var(--salida); }
@@ -314,6 +317,8 @@ dialog::backdrop { background: none; } /* el fondo oscuro lo pone .velo, para mo
 
 /* ---------- Pantallas más anchas ---------- */
 @media (min-width: 760px) {
+  .logo-pin { height: 38px; }
+  .logo-letras { width: 150px; }
   .portada { padding-block: 56px 40px; }
   h2 .tenue { display: inline; }
   .catalogo { padding-top: 72px; }
@@ -367,9 +372,8 @@ dialog::backdrop { background: none; } /* el fondo oscuro lo pone .velo, para mo
   html { scroll-behavior: smooth; }
 
   @supports (animation-timeline: view()) {
-    /* El título grande se va y el nombre aparece en la barra */
+    /* El título grande se va al bajar */
     h1 { transform-origin: 0 100%; animation: se-va linear both; animation-timeline: scroll(root); animation-range: 0 260px; }
-    .marca:not(:focus-visible) { animation: aparece linear both; animation-timeline: scroll(root); animation-range: 40px 130px; }
 
     /* Las tarjetas suben y se acomodan al entrar en pantalla */
     .rejilla > li, .filas > li, .seccion > h2 {
@@ -386,7 +390,6 @@ dialog::backdrop { background: none; } /* el fondo oscuro lo pone .velo, para mo
   }
 }
 @keyframes se-va   { to { opacity: 0; transform: translateY(-18px) scale(0.94); } }
-@keyframes aparece { from { opacity: 0; transform: translateY(8px); } }
 @keyframes sube    { from { opacity: 0; transform: translateY(44px) scale(0.965); } }
 @keyframes enfoca  { 0%, 100% { transform: scale(0.9); } 38%, 62% { transform: scale(1); } }
 @keyframes desliza { 0% { transform: translateX(34%); } 44%, 58% { transform: none; } 100% { transform: translateX(-34%); } }

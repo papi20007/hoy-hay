@@ -1,4 +1,4 @@
-# Hoy hay
+# Hoy Ahorras
 
 Página con las ofertas de restaurantes y tiendas en El Salvador que se pueden usar hoy y esta semana.
 Está hecha con HTML, CSS y JavaScript, sin framework ni instalación de paquetes.
