@@ -162,7 +162,8 @@ h2 .tenue { display: block; }
 .grande.con-foto .cifra { margin-block: auto 18px; font-size: calc(5rem * var(--escala, 1)); }
 
 /* ---------- Buscador y filtros ---------- */
-.catalogo { padding-top: 40px; min-height: 100svh; } /* con pocos resultados, la página no brinca */
+/* Con pocos resultados, la página no brinca, y el navegador no la mueve por su cuenta al filtrar */
+.catalogo { padding-top: 40px; min-height: 100svh; overflow-anchor: none; }
 .controles {
   /* Al bajar, el buscador y las categorías se esconden detrás de la barra, y quedan los filtros */
   position: sticky; top: calc(var(--alto-barra) - 109px); z-index: 9;
@@ -201,7 +202,11 @@ h2 .tenue { display: block; }
 
 /* ---------- Hoy ---------- */
 .seccion { padding-top: 28px; }
-#hoy { scroll-margin-top: 84px; } /* al saltar a Hoy, el buscador se ve completo */
+#hoy { scroll-margin-top: 94px; } /* al saltar a Hoy, el buscador se ve completo */
+/* Al escribir, el navegador movía la página en cada letra para dejarle espacio al cursor.
+   Sin ese espacio se queda quieta; Hoy lo suma aquí para caer en el mismo lugar. */
+html:has(#buscar:focus) { scroll-padding-top: 0; }
+html:has(#buscar:focus) #hoy { scroll-margin-top: calc(var(--alto-barra) + var(--alto-fichas) + 110px); }
 #semana { padding-top: 64px; }
 .resumen { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; color: var(--gris); }
 
@@ -262,18 +267,21 @@ footer { padding-block: 72px calc(48px + env(safe-area-inset-bottom, 0px)); colo
 dialog {
   position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
   padding: 0; border: 0; background: none; color: var(--tinta); overflow: hidden;
+  overflow: clip; /* nada puede desplazar la hoja mientras sube */
+  outline: 0;
 }
 dialog::backdrop { background: none; } /* el fondo oscuro lo pone .velo, para moverlo junto con la hoja */
-.velo { position: absolute; inset: 0; background: rgb(12 14 18 / 0.5); opacity: 0; }
+.velo { position: absolute; inset: 0; background: rgb(12 14 18 / 0.5); opacity: 0; will-change: opacity; touch-action: none; }
 .hoja {
-  position: absolute; inset: auto 0 0; display: flex; flex-direction: column; max-height: 92dvh; overflow: hidden;
-  border-radius: 28px 28px 0 0; background: var(--papel); transform: translateY(100%);
+  position: absolute; inset: auto 0 0; display: flex; flex-direction: column; max-height: 92svh; overflow: hidden;
+  border-radius: 28px 28px 0 0; background: var(--papel); transform: translateY(100%); will-change: transform;
+  box-shadow: 0 80px 0 var(--papel); /* al estirarla hacia arriba no se ve un hueco abajo */
 }
 
 /* La tapa: foto con el descuento encima. Sin foto queda el color de la categoría */
 .tapa {
   position: relative; flex: none; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
-  height: clamp(150px, 27dvh, 230px); padding: 22px; overflow: hidden;
+  height: clamp(150px, 27svh, 230px); padding: 22px; overflow: hidden;
   background: var(--color); color: #fff; touch-action: none;
 }
 .tapa .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
@@ -342,7 +350,7 @@ dialog::backdrop { background: none; } /* el fondo oscuro lo pone .velo, para mo
 
   /* En computadora: la foto a la izquierda y los datos a la derecha */
   .hoja {
-    inset: 0; margin: auto; width: min(920px, 100vw - 64px); height: min(560px, 100dvh - 48px); max-height: none; border-radius: 28px;
+    inset: 0; margin: auto; width: min(920px, 100vw - 64px); height: min(560px, 100dvh - 48px); max-height: none; border-radius: 28px; box-shadow: none;
     display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 42fr) minmax(0, 58fr);
   }
   .tapa { grid-row: 1 / -1; height: auto; padding: 26px; touch-action: auto; }

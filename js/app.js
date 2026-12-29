@@ -14,6 +14,7 @@ import { contarOferta, contarVisita } from "./visitas.js";
 
 const $ = (id) => document.getElementById(id);
 const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
+const esCelular = matchMedia("(max-width: 759px)");
 
 const SIN_FILTROS = { texto: "", categoria: "todas", zona: "todas", banco: "todos", tarjeta: "todas", descuento: 0 };
 
@@ -107,17 +108,19 @@ function ponerVigencia(etiqueta, oferta) {
 }
 
 // Si la foto falla, se quita y queda el diseño con el descuento gigante
-function ponerFoto(contenedor, oferta) {
+function ponerFoto(contenedor, oferta, { grande = false } = {}) {
   if (!oferta.imagen) return;
   const foto = document.createElement("img");
   foto.className = "foto";
   foto.alt = ""; // el nombre del producto ya está escrito al lado
-  foto.decoding = "sync"; // aparece apenas llega
+  foto.decoding = "async"; // la página no se detiene mientras la prepara
+  if (!grande) foto.loading = "lazy"; // las de abajo se bajan hasta que hacen falta
   foto.addEventListener("error", () => {
     foto.remove();
     contenedor.classList.remove("con-foto");
   });
-  foto.src = oferta.imagen;
+  // En las tarjetas y en el celular basta una versión más liviana de la foto
+  foto.src = grande && !esCelular.matches ? oferta.imagen : oferta.imagen.replace("w=1200&h=800", "w=800&h=533");
   contenedor.classList.add("con-foto");
   contenedor.prepend(foto);
 }
@@ -172,10 +175,19 @@ function crearFila(oferta) {
   return elemento;
 }
 
+// Cada tarjeta se crea una sola vez y se reutiliza al filtrar: así no parpadean las fotos
+const yaCreadas = new Map();
+function reutilizar(crear, oferta) {
+  const clave = `${crear.name} ${oferta.id}`;
+  if (!yaCreadas.has(clave)) yaCreadas.set(clave, crear(oferta));
+  return yaCreadas.get(clave);
+}
+
 // ---------- Pintar la página ----------
 
 function pintarTodo() {
   const { ofertas, hoy } = estado;
+  yaCreadas.clear(); // cambiaron los datos o el día
   const deHoy = ofertasDeHoy(ofertas, hoy);
   const deLaSemana = ofertasDeLaSemana(ofertas, hoy);
 
@@ -271,7 +283,7 @@ function pintarListas() {
   $("limpiar").hidden = !hayFiltros;
 
   // Hoy
-  $("lista-hoy").replaceChildren(...deHoy.map(crearTarjeta));
+  $("lista-hoy").replaceChildren(...deHoy.map((oferta) => reutilizar(crearTarjeta, oferta)));
   $("cuenta").textContent = deHoy.length === 1 ? "1 oferta" : `${deHoy.length} ofertas`;
   $("sin-hoy").hidden = deHoy.length > 0;
   if (deHoy.length === 0) {
@@ -283,7 +295,7 @@ function pintarListas() {
   }
 
   // Esta semana
-  $("lista-semana").replaceChildren(...deLaSemana.map(crearFila));
+  $("lista-semana").replaceChildren(...deLaSemana.map((oferta) => reutilizar(crearFila, oferta)));
   $("agenda").hidden = deLaSemana.length === 0;
   $("sin-semana").hidden = deLaSemana.length > 0;
   $("sin-semana-texto").textContent = "De aquí al domingo no hay ofertas con esos filtros.";
@@ -298,7 +310,8 @@ function actualizarListas({ suave = true } = {}) {
     const yaSePaso = seccion.getBoundingClientRect().top < 0;
     if (yaSePaso || semanaArriba) seccion.scrollIntoView({ behavior: "instant" });
   };
-  if (suave && document.startViewTransition && !menosMovimiento.matches) {
+  // En el celular el cambio es inmediato: mover tantas tarjetas a la vez lo traba
+  if (suave && !esCelular.matches && document.startViewTransition && !menosMovimiento.matches) {
     // Si tocás otro filtro muy rápido, el movimiento anterior se cancela: no es un error
     document.startViewTransition(pintar).ready.catch(() => {});
   } else {
@@ -310,9 +323,17 @@ function actualizarListas({ suave = true } = {}) {
 
 $("buscar").addEventListener("input", (evento) => {
   estado.filtros.texto = evento.target.value;
-  actualizarListas({ suave: false }); // al escribir tiene que ser inmediato
-  // En el celular el teclado tapa media pantalla: subimos los resultados para que se vean
-  if ($("hoy").getBoundingClientRect().top > innerHeight / 3) $("hoy").scrollIntoView({ behavior: "instant" });
+  pintarListas(); // al escribir tiene que ser inmediato
+  subirBuscador();
+});
+// Deja el buscador arriba y los resultados debajo, siempre en el mismo lugar.
+// Así el teclado no los tapa y la página no se mueve mientras escribís.
+function subirBuscador() {
+  $("hoy").scrollIntoView({ behavior: "instant" });
+}
+$("buscar").addEventListener("focus", () => { if (esCelular.matches) subirBuscador(); });
+$("buscar").addEventListener("keydown", (evento) => {
+  if (evento.key === "Enter" && esCelular.matches) evento.target.blur(); // baja el teclado
 });
 for (const campo of ["banco", "tarjeta", "descuento", "zona"]) {
   $(campo).addEventListener("change", (evento) => {
@@ -340,8 +361,8 @@ for (const boton of document.querySelectorAll(".quitar-filtros")) {
 }
 $("ir-a-buscar").addEventListener("click", () => {
   if ($("contenido").hidden) return;
+  subirBuscador();
   $("buscar").focus({ preventScroll: true });
-  $("catalogo").scrollIntoView();
 });
 $("reintentar").addEventListener("click", cargar);
 
@@ -408,7 +429,7 @@ function mostrarDetalle(oferta, opciones) {
 
   $("tapa").querySelector(".foto")?.remove();
   $("tapa").classList.remove("con-foto");
-  ponerFoto($("tapa"), oferta);
+  ponerFoto($("tapa"), oferta, { grande: true });
   hoja.abrir(opciones);
   $("cuerpo").scrollTop = 0; // después de abrir: cerrada no se puede mover
   contarOferta(oferta.id);
