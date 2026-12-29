@@ -32,6 +32,10 @@ Se entra con una clave de GitHub que creás vos, no con usuario y contraseña. G
 
 La clave se queda en tu navegador: hasta cerrar la pestaña, o hasta que toqués **Salir** si marcaste “Recordarme”. No la guardés en los archivos del proyecto. Si se te pierde, borrala en GitHub y creá otra.
 
+## El agente que actualiza las ofertas
+
+Una tarea programada en la app de Claude revisa una vez al día las páginas oficiales de los bancos, agrega ofertas nuevas y quita las vencidas. Publica con `scripts/publicar-ofertas.js`, que rechaza fuentes no permitidas, fotos que no sean de `data/fotos.json` y cambios demasiado grandes. No toca las ofertas que agregaste de otras fuentes.
+
 ## Las visitas
 
 La página suma visitas en [Abacus](https://abacus.jasoncameron.dev), un contador gratuito, sin cookies ni datos personales. Cuenta visitas, personas por día (un dispositivo es una persona) y cuántas veces abren cada oferta.
