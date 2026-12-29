@@ -249,7 +249,7 @@ function pintarFiltros(ofertas) {
 
   const sinRepetir = (lista) => [...new Set(lista)].sort((a, b) => a.localeCompare(b, "es"));
   const bancos = sinRepetir(ofertas.map(bancoDe).filter((banco) => banco !== SIN_BANCO));
-  if (ofertas.some((oferta) => !oferta.banco)) bancos.push(SIN_BANCO);
+  if (ofertas.some((oferta) => !oferta.banco)) bancos.unshift(SIN_BANCO);
   const tarjetas = Object.keys(TARJETAS).filter((clave) => ofertas.some((oferta) => oferta.tarjeta?.includes(clave)));
   const descuentos = [20, 30, 40, 50].filter((minimo) => ofertas.some((oferta) => porcentaje(oferta) >= minimo));
 

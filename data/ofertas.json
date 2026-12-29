@@ -7,7 +7,9 @@
     "descuento": "20%",
     "categoria": "supermercado",
     "tipo": "diaria",
-    "dias": ["martes"],
+    "dias": [
+      "martes"
+    ],
     "fechaInicio": "2026-01-06",
     "fechaFin": "2026-12-29",
     "zona": "Varias sucursales",
@@ -15,7 +17,9 @@
     "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/S%C3%BAper%20Selectos/7959",
     "fechaVerificada": "2026-12-28",
     "banco": "Cuscatlán",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -27,7 +31,10 @@
     "descuento": "20%",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["lunes", "martes"],
+    "dias": [
+      "lunes",
+      "martes"
+    ],
     "fechaInicio": "2026-12-01",
     "fechaFin": "2026-12-29",
     "zona": "Varias sucursales",
@@ -35,7 +42,10 @@
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
     "fechaVerificada": "2026-12-28",
     "banco": "Bancoagrícola",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1718810125230-e8e2271354f5?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -47,7 +57,9 @@
     "descuento": "15%",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["martes"],
+    "dias": [
+      "martes"
+    ],
     "fechaInicio": "2026-08-04",
     "fechaFin": "2026-12-29",
     "zona": "Volcán de San Salvador",
@@ -55,7 +67,10 @@
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
     "fechaVerificada": "2026-12-28",
     "banco": "Bancoagrícola",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -67,7 +82,10 @@
     "descuento": "30%",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["lunes", "martes"],
+    "dias": [
+      "lunes",
+      "martes"
+    ],
     "fechaInicio": "2026-12-01",
     "fechaFin": "2026-12-29",
     "zona": "Chalatenango y Usulután",
@@ -75,7 +93,10 @@
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/el-zocalo",
     "fechaVerificada": "2026-12-28",
     "banco": "Promerica",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1611699363937-f676488ef40b?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -87,7 +108,9 @@
     "descuento": "40%",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["miercoles"],
+    "dias": [
+      "miercoles"
+    ],
     "fechaInicio": "2026-12-02",
     "fechaFin": "2026-12-30",
     "zona": "Antiguo Cuscatlán",
@@ -95,7 +118,10 @@
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/nuna",
     "fechaVerificada": "2026-12-28",
     "banco": "Promerica",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -107,7 +133,11 @@
     "descuento": "2x1",
     "categoria": "entretenimiento",
     "tipo": "diaria",
-    "dias": ["lunes", "martes", "jueves"],
+    "dias": [
+      "lunes",
+      "martes",
+      "jueves"
+    ],
     "fechaInicio": "2026-03-09",
     "fechaFin": "2026-12-31",
     "zona": "Varias sucursales",
@@ -115,7 +145,10 @@
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
     "fechaVerificada": "2026-12-28",
     "banco": "Bancoagrícola",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1585647347483-22b66260dfff?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": true
   },
@@ -127,7 +160,14 @@
     "descuento": "40%",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado"],
+    "dias": [
+      "lunes",
+      "martes",
+      "miercoles",
+      "jueves",
+      "viernes",
+      "sabado"
+    ],
     "fechaInicio": "2026-12-01",
     "fechaFin": "2026-12-31",
     "zona": "Santa Tecla",
@@ -135,7 +175,10 @@
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/tok-sushi",
     "fechaVerificada": "2026-12-28",
     "banco": "Promerica",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1553621042-f6e147245754?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": true
   },
@@ -147,7 +190,10 @@
     "descuento": "40%",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["jueves", "domingo"],
+    "dias": [
+      "jueves",
+      "domingo"
+    ],
     "fechaInicio": "2026-12-03",
     "fechaFin": "2026-12-31",
     "zona": "San Salvador y El Zonte",
@@ -155,7 +201,10 @@
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/olas-permanentes",
     "fechaVerificada": "2026-12-28",
     "banco": "Promerica",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -167,7 +216,9 @@
     "descuento": "25%",
     "categoria": "supermercado",
     "tipo": "diaria",
-    "dias": ["jueves"],
+    "dias": [
+      "jueves"
+    ],
     "fechaInicio": "2026-12-24",
     "fechaFin": "2026-12-31",
     "zona": "Varias sucursales",
@@ -175,7 +226,10 @@
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
     "fechaVerificada": "2026-12-28",
     "banco": "Bancoagrícola",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1557821552-17105176677c?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -194,7 +248,10 @@
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
     "fechaVerificada": "2026-12-28",
     "banco": "Bancoagrícola",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -213,7 +270,9 @@
     "enlaceFuente": "https://credisiman.com/promotion/SV/detail/tjT3Vb6Jnl6UrIRFZbSAOg==",
     "fechaVerificada": "2026-12-28",
     "banco": "Credisiman",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -232,7 +291,9 @@
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/cinesdics",
     "fechaVerificada": "2026-12-28",
     "banco": "FEDECRÉDITO",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1707063017149-a3cd268776c4?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -251,7 +312,9 @@
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/vetsdics",
     "fechaVerificada": "2026-12-28",
     "banco": "FEDECRÉDITO",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1743506444917-38047eabb60a?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": true
   },
@@ -270,7 +333,9 @@
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/gimnsnavi",
     "fechaVerificada": "2026-12-28",
     "banco": "FEDECRÉDITO",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1562771242-a02d9090c90c?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -289,7 +354,9 @@
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/lavansdics",
     "fechaVerificada": "2026-12-28",
     "banco": "FEDECRÉDITO",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1639298108944-76a403a7c38d?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -308,7 +375,9 @@
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/boletosdics",
     "fechaVerificada": "2026-12-28",
     "banco": "FEDECRÉDITO",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1657208431551-cbf415b8ef26?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -327,7 +396,9 @@
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/colesdics",
     "fechaVerificada": "2026-12-28",
     "banco": "FEDECRÉDITO",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1516383607781-913a19294fd1?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -339,7 +410,9 @@
     "descuento": "15%",
     "categoria": "otros",
     "tipo": "diaria",
-    "dias": ["martes"],
+    "dias": [
+      "martes"
+    ],
     "fechaInicio": "2026-12-01",
     "fechaFin": "2026-12-29",
     "zona": "Todo el país",
@@ -347,7 +420,9 @@
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/vuelos",
     "fechaVerificada": "2026-12-28",
     "banco": "FEDECRÉDITO",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1593182440709-4b7b56482c55?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -359,7 +434,9 @@
     "descuento": "10%",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["jueves"],
+    "dias": [
+      "jueves"
+    ],
     "fechaInicio": "2026-12-01",
     "fechaFin": "2026-12-31",
     "zona": "Todo el país",
@@ -367,7 +444,9 @@
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/apssdici",
     "fechaVerificada": "2026-12-28",
     "banco": "FEDECRÉDITO",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1589010588553-46e8e7c21788?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -379,7 +458,9 @@
     "descuento": "10%",
     "categoria": "belleza",
     "tipo": "diaria",
-    "dias": ["jueves"],
+    "dias": [
+      "jueves"
+    ],
     "fechaInicio": "2026-12-01",
     "fechaFin": "2026-12-31",
     "zona": "Todo el país",
@@ -387,7 +468,9 @@
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/famaciasdici",
     "fechaVerificada": "2026-12-28",
     "banco": "FEDECRÉDITO",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -399,7 +482,9 @@
     "descuento": "15%",
     "categoria": "otros",
     "tipo": "diaria",
-    "dias": ["jueves"],
+    "dias": [
+      "jueves"
+    ],
     "fechaInicio": "2026-12-01",
     "fechaFin": "2026-12-31",
     "zona": "Todo el país",
@@ -407,7 +492,9 @@
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/pirotecnia2026",
     "fechaVerificada": "2026-12-28",
     "banco": "FEDECRÉDITO",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -419,7 +506,13 @@
     "descuento": "20%",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["lunes", "martes", "miercoles", "jueves", "viernes"],
+    "dias": [
+      "lunes",
+      "martes",
+      "miercoles",
+      "jueves",
+      "viernes"
+    ],
     "fechaInicio": "2026-12-01",
     "fechaFin": "2026-12-31",
     "zona": "San Salvador y Santa Tecla",
@@ -427,7 +520,10 @@
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/a-lo-peruano",
     "fechaVerificada": "2026-12-28",
     "banco": "Promerica",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1626663011519-b42e5ee10056?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -439,7 +535,10 @@
     "descuento": "30%",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["lunes", "miercoles"],
+    "dias": [
+      "lunes",
+      "miercoles"
+    ],
     "fechaInicio": "2026-12-01",
     "fechaFin": "2026-12-30",
     "zona": "San Salvador",
@@ -447,7 +546,10 @@
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/panka",
     "fechaVerificada": "2026-12-28",
     "banco": "Promerica",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1535400875775-0269e7a919af?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -459,7 +561,10 @@
     "descuento": "30%",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["lunes", "miercoles"],
+    "dias": [
+      "lunes",
+      "miercoles"
+    ],
     "fechaInicio": "2026-12-01",
     "fechaFin": "2026-12-30",
     "zona": "San Salvador",
@@ -467,7 +572,10 @@
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/se%C3%B1or-gaucho",
     "fechaVerificada": "2026-12-28",
     "banco": "Promerica",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1546964124-0cce460f38ef?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -479,7 +587,14 @@
     "descuento": "30%",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado"],
+    "dias": [
+      "lunes",
+      "martes",
+      "miercoles",
+      "jueves",
+      "viernes",
+      "sabado"
+    ],
     "fechaInicio": "2026-12-01",
     "fechaFin": "2026-12-31",
     "zona": "Sucursal por confirmar",
@@ -487,7 +602,10 @@
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/jorner",
     "fechaVerificada": "2026-12-28",
     "banco": "Promerica",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -506,7 +624,10 @@
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
     "fechaVerificada": "2026-12-28",
     "banco": "Bancoagrícola",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1602414975712-5a2ffcf2db20?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -518,7 +639,14 @@
     "descuento": "20%",
     "categoria": "belleza",
     "tipo": "diaria",
-    "dias": ["lunes", "martes", "miercoles", "jueves", "viernes", "domingo"],
+    "dias": [
+      "lunes",
+      "martes",
+      "miercoles",
+      "jueves",
+      "viernes",
+      "domingo"
+    ],
     "fechaInicio": "2026-12-28",
     "fechaFin": "2026-12-30",
     "zona": "Varias sucursales",
@@ -526,7 +654,10 @@
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
     "fechaVerificada": "2026-12-28",
     "banco": "Bancoagrícola",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1596362601603-b74f6ef166e4?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -545,7 +676,10 @@
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
     "fechaVerificada": "2026-12-28",
     "banco": "Bancoagrícola",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1606728035253-49e8a23146de?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -557,7 +691,10 @@
     "descuento": "20%",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["martes", "jueves"],
+    "dias": [
+      "martes",
+      "jueves"
+    ],
     "fechaInicio": "2026-09-01",
     "fechaFin": "2026-12-31",
     "zona": "Sucursal por confirmar",
@@ -565,7 +702,10 @@
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
     "fechaVerificada": "2026-12-28",
     "banco": "Bancoagrícola",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -577,7 +717,10 @@
     "descuento": "35%",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["lunes", "jueves"],
+    "dias": [
+      "lunes",
+      "jueves"
+    ],
     "fechaInicio": "2026-12-01",
     "fechaFin": "2026-12-31",
     "zona": "San Salvador y alrededores",
@@ -585,7 +728,10 @@
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
     "fechaVerificada": "2026-12-28",
     "banco": "Bancoagrícola",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1616669944447-d65d41a222bd?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -597,7 +743,9 @@
     "descuento": "40%",
     "categoria": "ropa",
     "tipo": "diaria",
-    "dias": ["jueves"],
+    "dias": [
+      "jueves"
+    ],
     "fechaInicio": "2026-12-31",
     "fechaFin": "2026-12-31",
     "zona": "Todo el país",
@@ -605,7 +753,9 @@
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
     "fechaVerificada": "2026-12-28",
     "banco": "Bancoagrícola",
-    "tarjeta": ["puntos"],
+    "tarjeta": [
+      "puntos"
+    ],
     "imagen": "https://images.unsplash.com/photo-1567113463300-102a7eb3cb26?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -617,7 +767,9 @@
     "descuento": "40%",
     "categoria": "ropa",
     "tipo": "diaria",
-    "dias": ["jueves"],
+    "dias": [
+      "jueves"
+    ],
     "fechaInicio": "2026-12-31",
     "fechaFin": "2026-12-31",
     "zona": "Todo el país",
@@ -625,7 +777,9 @@
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
     "fechaVerificada": "2026-12-28",
     "banco": "Bancoagrícola",
-    "tarjeta": ["puntos"],
+    "tarjeta": [
+      "puntos"
+    ],
     "imagen": "https://images.unsplash.com/photo-1605733160314-4fc7dac4bb16?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -637,7 +791,9 @@
     "descuento": "40%",
     "categoria": "belleza",
     "tipo": "diaria",
-    "dias": ["jueves"],
+    "dias": [
+      "jueves"
+    ],
     "fechaInicio": "2026-12-31",
     "fechaFin": "2026-12-31",
     "zona": "Todo el país",
@@ -645,7 +801,9 @@
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
     "fechaVerificada": "2026-12-28",
     "banco": "Bancoagrícola",
-    "tarjeta": ["puntos"],
+    "tarjeta": [
+      "puntos"
+    ],
     "imagen": "https://images.unsplash.com/photo-1628771065518-0d82f1938462?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -664,7 +822,10 @@
     "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Fudem/13602",
     "fechaVerificada": "2026-12-28",
     "banco": "Cuscatlán",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -683,7 +844,10 @@
     "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/%C3%93ptica%20La%20Joya/11193",
     "fechaVerificada": "2026-12-28",
     "banco": "Cuscatlán",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1556306510-31ca015374b0?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -702,7 +866,10 @@
     "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Hotel%20Mirador%20Plaza/13905",
     "fechaVerificada": "2026-12-28",
     "banco": "Cuscatlán",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1616671276441-2f2c277b8bf9?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -721,7 +888,9 @@
     "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Cinepolis/8853",
     "fechaVerificada": "2026-12-28",
     "banco": "Cuscatlán",
-    "tarjeta": ["debito"],
+    "tarjeta": [
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1585647347483-22b66260dfff?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -740,7 +909,9 @@
     "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Banco%20CUSCATLAN/14197",
     "fechaVerificada": "2026-12-28",
     "banco": "Cuscatlán",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1769963061311-293a72e5cffd?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -759,7 +930,9 @@
     "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Banco%20CUSCATLAN/14230",
     "fechaVerificada": "2026-12-28",
     "banco": "Cuscatlán",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1544441892-794166f1e3be?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -778,7 +951,9 @@
     "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Totto/14229",
     "fechaVerificada": "2026-12-28",
     "banco": "Cuscatlán",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1509762774605-f07235a08f1f?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -797,7 +972,10 @@
     "enlaceFuente": "https://www.mipromo.com/sv/deal/58107/tienda-skechers/15-de-descuento-en-calzado-de-caballero-skechers",
     "fechaVerificada": "2026-12-28",
     "banco": "BAC",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -809,7 +987,10 @@
     "descuento": "50%",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["martes", "jueves"],
+    "dias": [
+      "martes",
+      "jueves"
+    ],
     "fechaInicio": "2026-12-01",
     "fechaFin": "2026-12-31",
     "zona": "San Salvador",
@@ -817,7 +998,10 @@
     "enlaceFuente": "https://www.mipromo.com/sv/deal/58553/willys-wings/50-de-descuento-en-tu-segundo-plato-en-productos-seleccionad",
     "fechaVerificada": "2026-12-28",
     "banco": "BAC",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1600555379765-f82335a7b1b0?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -836,7 +1020,9 @@
     "enlaceFuente": "https://www.mipromo.com/sv/deal/58580/pedidos-ya/40-de-descuento-en-pedidosya-en-la-seccion-de-mercados",
     "fechaVerificada": "2026-12-28",
     "banco": "BAC",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1652262968340-b735524f9ae4?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -855,7 +1041,10 @@
     "enlaceFuente": "https://www.mipromo.com/sv/deal/58582/pedidos-ya/40-de-descuento-en-pedidosya-en-la-seccion-de-bebidas",
     "fechaVerificada": "2026-12-28",
     "banco": "BAC",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1568657624422-1b8713e79461?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -874,7 +1063,9 @@
     "enlaceFuente": "https://www.mipromo.com/sv/deal/55146/salud-digna/10-de-descuento-en-estudios-de-laboratorio-en-clinica-salud",
     "fechaVerificada": "2026-12-28",
     "banco": "BAC",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1655313719493-16ebe4906441?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -893,7 +1084,10 @@
     "enlaceFuente": "https://www.mipromo.com/sv/deal/58534/farmacias-uno/hasta-50-de-descuento-en-productos-seleccionados-en-farmacia",
     "fechaVerificada": "2026-12-28",
     "banco": "BAC",
-    "tarjeta": ["credito", "debito"],
+    "tarjeta": [
+      "credito",
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1587854680352-936b22b91030?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -905,7 +1099,10 @@
     "descuento": "7% de vuelta",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["martes", "jueves"],
+    "dias": [
+      "martes",
+      "jueves"
+    ],
     "fechaInicio": "2026-12-01",
     "fechaFin": "2026-12-31",
     "zona": "Todo el país",
@@ -913,7 +1110,9 @@
     "enlaceFuente": "https://promociones.davivienda.com.sv/promocion/7-de-cashback-en-restaurantes-y-comida-rapida",
     "fechaVerificada": "2026-12-28",
     "banco": "Davivienda",
-    "tarjeta": ["debito"],
+    "tarjeta": [
+      "debito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -925,7 +1124,12 @@
     "descuento": "10%",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["lunes", "martes", "miercoles", "jueves"],
+    "dias": [
+      "lunes",
+      "martes",
+      "miercoles",
+      "jueves"
+    ],
     "fechaInicio": "2026-12-28",
     "fechaFin": "2026-12-31",
     "zona": "Soyapango",
@@ -933,7 +1137,9 @@
     "enlaceFuente": "https://credisiman.com/promotion/SV/detail/sDXxVb6Jnl6UrIRFZbSAOg==",
     "fechaVerificada": "2026-12-28",
     "banco": "Credisiman",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1553909489-cd47e0907980?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -945,7 +1151,12 @@
     "descuento": "15%",
     "categoria": "comida",
     "tipo": "diaria",
-    "dias": ["lunes", "martes", "miercoles", "jueves"],
+    "dias": [
+      "lunes",
+      "martes",
+      "miercoles",
+      "jueves"
+    ],
     "fechaInicio": "2026-12-28",
     "fechaFin": "2026-12-31",
     "zona": "Antiguo Cuscatlán",
@@ -953,8 +1164,568 @@
     "enlaceFuente": "https://credisiman.com/promotion/SV/detail/sDXzVb6Jnl6UrIRFZbSAOg==",
     "fechaVerificada": "2026-12-28",
     "banco": "Credisiman",
-    "tarjeta": ["credito"],
+    "tarjeta": [
+      "credito"
+    ],
     "imagen": "https://images.unsplash.com/photo-1565895405140-6b9830a88c19?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "pan-pizza-papa-johns",
+    "negocio": "Papa John's",
+    "titulo": "Pan Pizza grande de un ingrediente",
+    "descripcion": "Una Pan Pizza grande, de 8 porciones, con el ingrediente que elijás.",
+    "precioOferta": 10.99,
+    "categoria": "comida",
+    "tipo": "semanal",
+    "fechaInicio": "2026-10-05",
+    "fechaFin": "2027-01-10",
+    "zona": "Varias sucursales",
+    "condiciones": "En restaurantes y a domicilio. No se combina con otras promociones ni descuentos.",
+    "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "banquete-pan-pizza-papa-johns",
+    "negocio": "Papa John's",
+    "titulo": "Banquete Pan Pizza",
+    "descripcion": "Una Pan Pizza de un ingrediente, una orden de nuditos de ajo y una soda de 1.25 litros.",
+    "precioOferta": 14.99,
+    "categoria": "comida",
+    "tipo": "semanal",
+    "fechaInicio": "2026-10-05",
+    "fechaFin": "2027-01-10",
+    "zona": "Varias sucursales",
+    "condiciones": "Para llevar y a domicilio. No se combina con otras promociones ni descuentos.",
+    "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "segunda-pizza-papa-johns",
+    "negocio": "Papa John's",
+    "titulo": "Segunda pizza por $1.99",
+    "descripcion": "Al comprar una pizza gigante de especialidad a precio regular, llevás una grande de jamón o pepperoni por $1.99.",
+    "precioOferta": 1.99,
+    "categoria": "comida",
+    "tipo": "diaria",
+    "fechaInicio": "2026-09-16",
+    "fechaFin": "2027-01-13",
+    "zona": "En línea",
+    "condiciones": "Solo de lunes a miércoles, al pedir en línea. La primera pizza se paga a precio regular. No se combina con otras promociones ni descuentos.",
+    "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false,
+    "dias": [
+      "lunes",
+      "martes",
+      "miércoles"
+    ]
+  },
+  {
+    "id": "orilla-rellena-papa-johns",
+    "negocio": "Papa John's",
+    "titulo": "Banquete con orilla rellena de queso",
+    "descripcion": "Una pizza gigante de un ingrediente con la orilla rellena de queso, 8 nuditos de ajo y una soda de 1.25 litros.",
+    "precioOferta": 16.99,
+    "categoria": "comida",
+    "tipo": "semanal",
+    "fechaInicio": "2026-09-15",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo al pedir en línea. No se combina con otras promociones ni descuentos.",
+    "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "combo-duo-papa-johns",
+    "negocio": "Papa John's",
+    "titulo": "Combo Dúo",
+    "descripcion": "Dos pizzas súper personales de jamón o pepperoni, 8 nuditos de ajo y dos sodas de 300 ml.",
+    "precioOferta": 11.99,
+    "categoria": "comida",
+    "tipo": "semanal",
+    "fechaInicio": "2026-07-20",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo al pedir en línea. No se combina con otras promociones ni descuentos.",
+    "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "duo-grande-papa-johns",
+    "negocio": "Papa John's",
+    "titulo": "Dos pizzas grandes",
+    "descripcion": "Dos pizzas grandes, de jamón o pepperoni.",
+    "precioOferta": 15.99,
+    "categoria": "comida",
+    "tipo": "semanal",
+    "fechaInicio": "2026-07-20",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo al pedir en línea. No se combina con otras promociones ni descuentos.",
+    "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "paquete-amigo-papa-johns",
+    "negocio": "Papa John's",
+    "titulo": "Paquete Amigos",
+    "descripcion": "Dos pizzas grandes, de jamón o pepperoni, y una orden de cheesesticks.",
+    "precioOferta": 17.99,
+    "categoria": "comida",
+    "tipo": "semanal",
+    "fechaInicio": "2026-07-20",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo al pedir en línea. No se combina con otras promociones ni descuentos.",
+    "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "segundo-combo-china-wok",
+    "negocio": "China Wok",
+    "titulo": "Segundo Combo Wok a mitad de precio",
+    "descripcion": "Comprá dos Combos Wok y el de menor valor te sale a la mitad.",
+    "descuento": "2.º a mitad",
+    "categoria": "comida",
+    "tipo": "semanal",
+    "fechaInicio": "2024-12-01",
+    "fechaFin": "2027-12-31",
+    "zona": "Varias sucursales",
+    "condiciones": "Solo en Combos Wok. Aplica en restaurante, para llevar, autoservicio, domicilio, PedidosYa y Uber Eats.",
+    "enlaceFuente": "https://www.chinawok.com.sv/politicas-promociones",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "trio-woky-china-wok",
+    "negocio": "China Wok",
+    "titulo": "Trío Woky",
+    "descripcion": "Paquete para compartir con pollo al wok. Otros sabores de pollo cuestan $0.99 más.",
+    "precioOferta": 13.75,
+    "categoria": "comida",
+    "tipo": "semanal",
+    "fechaInicio": "2024-12-01",
+    "fechaFin": "2027-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo en la página, la app o el call center. El precio puede variar según dónde pidás.",
+    "enlaceFuente": "https://www.chinawok.com.sv/politicas-promociones",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "wok-para-2-china-wok",
+    "negocio": "China Wok",
+    "titulo": "Wok para 2",
+    "descripcion": "Paquete para dos personas.",
+    "precioOferta": 12.99,
+    "categoria": "comida",
+    "tipo": "semanal",
+    "fechaInicio": "2024-12-01",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo en la página, la app o el call center. El precio puede variar según dónde pidás.",
+    "enlaceFuente": "https://www.chinawok.com.sv/politicas-promociones",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "banquete-oriental-china-wok",
+    "negocio": "China Wok",
+    "titulo": "Banquete Oriental",
+    "descripcion": "Banquete para compartir con pollo y vegetales al wok.",
+    "precioOferta": 15.99,
+    "categoria": "comida",
+    "tipo": "semanal",
+    "fechaInicio": "2024-12-01",
+    "fechaFin": "2027-12-31",
+    "zona": "Varias sucursales",
+    "condiciones": "El precio puede variar según dónde pidás. Aplica en restaurante, en línea y a domicilio.",
+    "enlaceFuente": "https://www.chinawok.com.sv/politicas-promociones",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "camas-siman",
+    "negocio": "Siman",
+    "titulo": "Camas y colchones",
+    "descripcion": "Rebajas de fin de año en camas y colchones seleccionados.",
+    "descuento": "Hasta 50%",
+    "categoria": "otros",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-26",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. No se combina con otras promociones ni con el descuento de primera compra.",
+    "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "celulares-siman",
+    "negocio": "Siman",
+    "titulo": "Celulares",
+    "descripcion": "Rebajas de fin de año en celulares seleccionados.",
+    "descuento": "Hasta 40%",
+    "categoria": "tecnologia",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-26",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. No se combina con otras promociones ni con el descuento de primera compra.",
+    "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "computo-siman",
+    "negocio": "Siman",
+    "titulo": "Computadoras y accesorios",
+    "descripcion": "Rebajas de fin de año en productos de cómputo seleccionados.",
+    "descuento": "Hasta 40%",
+    "categoria": "tecnologia",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-26",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. No se combina con otras promociones ni con el descuento de primera compra.",
+    "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "pantallas-siman",
+    "negocio": "Siman",
+    "titulo": "Pantallas",
+    "descripcion": "Rebajas de fin de año en pantallas de marcas seleccionadas.",
+    "descuento": "Hasta 35%",
+    "categoria": "tecnologia",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-26",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. No se combina con otras promociones ni con el descuento de primera compra.",
+    "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1461151304267-38535e780c79?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "gaming-siman",
+    "negocio": "Siman",
+    "titulo": "Videojuegos",
+    "descripcion": "Rebajas de fin de año en productos de gaming seleccionados.",
+    "descuento": "Hasta 35%",
+    "categoria": "entretenimiento",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-26",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. No se combina con otras promociones ni con el descuento de primera compra.",
+    "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "muebles-siman",
+    "negocio": "Siman",
+    "titulo": "Muebles",
+    "descripcion": "Rebajas de fin de año en muebles seleccionados.",
+    "descuento": "Hasta 35%",
+    "categoria": "otros",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-26",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. No se combina con otras promociones ni con el descuento de primera compra.",
+    "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "linea-blanca-siman",
+    "negocio": "Siman",
+    "titulo": "Línea blanca",
+    "descripcion": "Rebajas de fin de año en electrodomésticos grandes seleccionados.",
+    "descuento": "Hasta 30%",
+    "categoria": "otros",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-26",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. No se combina con otras promociones ni con el descuento de primera compra.",
+    "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "sfera-siman",
+    "negocio": "Siman",
+    "titulo": "Ropa Sfera",
+    "descripcion": "Descuento en prendas seleccionadas de Sfera.",
+    "descuento": "20%",
+    "categoria": "ropa",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-26",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. No se combina con otras promociones ni con el descuento de primera compra.",
+    "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "moda-damas-siman",
+    "negocio": "Siman",
+    "titulo": "Ropa para mujer",
+    "descripcion": "Descuento en prendas seleccionadas para mujer.",
+    "descuento": "15%",
+    "categoria": "ropa",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-26",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. Con Credisiman el descuento sube a 30%. No se combina con otras promociones ni con el descuento de primera compra.",
+    "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1567113463300-102a7eb3cb26?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "moda-caballeros-siman",
+    "negocio": "Siman",
+    "titulo": "Ropa para hombre",
+    "descripcion": "Descuento en prendas seleccionadas para hombre.",
+    "descuento": "15%",
+    "categoria": "ropa",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-26",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. Con Credisiman el descuento sube a 30%. No se combina con otras promociones ni con el descuento de primera compra.",
+    "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "calzado-siman",
+    "negocio": "Siman",
+    "titulo": "Zapatos",
+    "descripcion": "Descuento en calzado seleccionado.",
+    "descuento": "10%",
+    "categoria": "ropa",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-26",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. Con Credisiman el descuento sube a 25%. No se combina con otras promociones ni con el descuento de primera compra.",
+    "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1605733160314-4fc7dac4bb16?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "juguetes-siman",
+    "negocio": "Siman",
+    "titulo": "Juguetes",
+    "descripcion": "Descuento en juguetes seleccionados.",
+    "descuento": "10%",
+    "categoria": "entretenimiento",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-26",
+    "fechaFin": "2026-12-31",
+    "zona": "En línea",
+    "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. Con Credisiman el descuento sube a 25%. No se combina con otras promociones ni con el descuento de primera compra.",
+    "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "lavadora-lg-55-omnisport",
+    "negocio": "Omnisport",
+    "titulo": "Lavadora LG de 55 libras",
+    "descripcion": "Lavadora Inverter, modelo WT25PBTX6.",
+    "precioAntes": 1035,
+    "precioOferta": 499,
+    "categoria": "otros",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-26",
+    "fechaFin": "2027-01-03",
+    "zona": "En línea",
+    "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
+    "enlaceFuente": "https://www.omnisport.com/promociones/super-precios-ultima-oportunidad",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "refri-lg-10-omnisport",
+    "negocio": "Omnisport",
+    "titulo": "Refrigeradora LG de 10 pies",
+    "descripcion": "Refrigeradora Inverter, modelo VT29WPY.",
+    "precioAntes": 775,
+    "precioOferta": 389,
+    "categoria": "otros",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-07",
+    "fechaFin": "2027-01-03",
+    "zona": "En línea",
+    "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
+    "enlaceFuente": "https://www.omnisport.com/promociones/promociones-refrigeradoras-1",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "tele-sony-55-omnisport",
+    "negocio": "Omnisport",
+    "titulo": "Tele Sony 4K de 55 pulgadas",
+    "descripcion": "Televisor BRAVIA 2, modelo K-55S20M.",
+    "precioAntes": 1130,
+    "precioOferta": 589,
+    "categoria": "tecnologia",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-07",
+    "fechaFin": "2027-01-07",
+    "zona": "En línea",
+    "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
+    "enlaceFuente": "https://www.omnisport.com/promociones/tv-promociones",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1461151304267-38535e780c79?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "tele-hisense-32-omnisport",
+    "negocio": "Omnisport",
+    "titulo": "Tele Hisense de 32 pulgadas",
+    "descripcion": "Televisor QLED 2K, modelo 32Q4S.",
+    "precioAntes": 240,
+    "precioOferta": 149,
+    "categoria": "tecnologia",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-07",
+    "fechaFin": "2027-01-07",
+    "zona": "En línea",
+    "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
+    "enlaceFuente": "https://www.omnisport.com/promociones/tv-promociones",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1461151304267-38535e780c79?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "audifonos-sony-omnisport",
+    "negocio": "Omnisport",
+    "titulo": "Audífonos inalámbricos Sony",
+    "descripcion": "Modelo WF-C510, en azul o negro.",
+    "precioAntes": 80,
+    "precioOferta": 39.95,
+    "categoria": "tecnologia",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-28",
+    "fechaFin": "2027-01-31",
+    "zona": "En línea",
+    "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
+    "enlaceFuente": "https://www.omnisport.com/promociones/promolaptop-audifonos",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "laptop-asus-omnisport",
+    "negocio": "Omnisport",
+    "titulo": "Laptop Asus con Core i5",
+    "descripcion": "Modelo S3407VA-LY067W.",
+    "precioAntes": 1680,
+    "precioOferta": 999,
+    "categoria": "tecnologia",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-28",
+    "fechaFin": "2027-01-31",
+    "zona": "En línea",
+    "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
+    "enlaceFuente": "https://www.omnisport.com/promociones/promolaptop-audifonos",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "reloj-samsung-omnisport",
+    "negocio": "Omnisport",
+    "titulo": "Reloj Samsung Galaxy Watch8",
+    "descripcion": "De 44 mm, modelo SM-L330.",
+    "precioAntes": 500,
+    "precioOferta": 299,
+    "categoria": "tecnologia",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-07",
+    "fechaFin": "2027-01-07",
+    "zona": "En línea",
+    "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
+    "enlaceFuente": "https://www.omnisport.com/promociones/promociones-smartwatch",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "cama-indufoam-omnisport",
+    "negocio": "Omnisport",
+    "titulo": "Cama Indufoam Queen",
+    "descripcion": "Modelo Luxurious Comfort.",
+    "precioAntes": 766,
+    "precioOferta": 499,
+    "categoria": "otros",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-07",
+    "fechaFin": "2027-01-07",
+    "zona": "En línea",
+    "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
+    "enlaceFuente": "https://www.omnisport.com/promociones/promo-camas",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1200&h=800&fit=crop&q=75&auto=format",
+    "destacada": false
+  },
+  {
+    "id": "cocina-midea-omnisport",
+    "negocio": "Omnisport",
+    "titulo": "Cocina de gas Midea de 20 pulgadas",
+    "descripcion": "Modelo MGS20FS1BIABG.",
+    "precioAntes": 230,
+    "precioOferta": 159,
+    "categoria": "otros",
+    "tipo": "semanal",
+    "fechaInicio": "2026-12-07",
+    "fechaFin": "2027-01-07",
+    "zona": "En línea",
+    "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
+    "enlaceFuente": "https://www.omnisport.com/promociones/promociones-cocinas",
+    "fechaVerificada": "2026-12-29",
+    "imagen": "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   }
 ]

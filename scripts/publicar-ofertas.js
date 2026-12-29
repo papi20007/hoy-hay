@@ -13,7 +13,8 @@ import { revisarLista } from "../js/revisar.js";
 const RAIZ = path.resolve(import.meta.dirname, "..");
 const ARCHIVO = "data/ofertas.json";
 
-// Páginas oficiales de donde el agente puede sacar ofertas, y el banco de cada una
+// Páginas oficiales de donde el agente puede sacar ofertas.
+// Las de los bancos llevan el nombre del banco; las de los negocios, el del negocio.
 export const FUENTES = {
   "www.bancoagricola.com": "Bancoagrícola",
   "solucionesdigitales.promerica.com.sv": "Promerica",
@@ -23,13 +24,19 @@ export const FUENTES = {
   "promociones.davivienda.com.sv": "Davivienda",
   "credisiman.com": "Credisiman",
 };
+export const NEGOCIOS = {
+  "www.papajohns.com.sv": "Papa John's",
+  "www.chinawok.com.sv": "China Wok",
+  "sv.siman.com": "Siman",
+  "www.omnisport.com": "Omnisport",
+};
 const MAXIMO_NUEVAS = 40;
 const MAXIMO_QUITADAS = 10; // sin contar las vencidas
 
 const fuenteDe = (oferta) => {
   try {
     const { protocol, hostname } = new URL(oferta.enlaceFuente);
-    return protocol === "https:" ? FUENTES[hostname] : undefined;
+    return protocol === "https:" ? FUENTES[hostname] ?? NEGOCIOS[hostname] : undefined;
   } catch {
     return undefined;
   }
@@ -49,9 +56,11 @@ export function revisarCambios(antes, ahora, fotos, hoy) {
 
   for (const oferta of [...nuevas, ...cambiadas]) {
     const vieja = viejas.get(oferta.id);
-    const banco = fuenteDe(oferta);
-    if (!banco) errores.push(`${oferta.id}: la fuente no es una de las páginas oficiales permitidas`);
-    else if (oferta.banco !== banco) errores.push(`${oferta.id}: el banco tiene que ser "${banco}", como su fuente`);
+    const fuente = fuenteDe(oferta);
+    const esNegocio = Object.values(NEGOCIOS).includes(fuente);
+    if (!fuente) errores.push(`${oferta.id}: la fuente no es una de las páginas oficiales permitidas`);
+    else if (esNegocio && (oferta.negocio !== fuente || oferta.banco || oferta.tarjeta)) errores.push(`${oferta.id}: el negocio tiene que ser "${fuente}", y va sin banco ni tarjeta`);
+    else if (!esNegocio && oferta.banco !== fuente) errores.push(`${oferta.id}: el banco tiene que ser "${fuente}", como su fuente`);
     if (vieja && !fuenteDe(vieja)) errores.push(`${oferta.id}: la agregó el administrador y no se puede cambiar`);
     if (oferta.fechaVerificada !== hoy) errores.push(`${oferta.id}: "fechaVerificada" tiene que ser hoy, ${hoy}`);
     if (oferta.fechaFin < hoy) errores.push(`${oferta.id}: ya venció`);

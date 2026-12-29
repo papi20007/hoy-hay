@@ -27,6 +27,13 @@ test("rechaza otras fuentes, otro banco, otras fotos y fechas viejas", () => {
   assert.match(revisar([], [oferta({ fechaVerificada: "2026-12-20" })])[0], /fechaVerificada/);
 });
 
+test("las ofertas de un negocio llevan su nombre y no piden banco", () => {
+  const propia = { enlaceFuente: "https://www.papajohns.com.sv/site/ofertas.html", negocio: "Papa John's", banco: undefined };
+  assert.deepEqual(revisar([], [oferta(propia)]), []);
+  assert.match(revisar([], [oferta({ ...propia, banco: "BAC" })])[0], /sin banco/);
+  assert.match(revisar([], [oferta({ ...propia, negocio: "Otro" })])[0], /negocio/);
+});
+
 test("no toca lo que agregó el administrador", () => {
   const propia = oferta({ id: "propia", enlaceFuente: "https://example.com/", banco: undefined });
   assert.match(revisar([propia], [])[0], /administrador/);

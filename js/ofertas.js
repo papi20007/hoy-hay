@@ -20,7 +20,7 @@ export const TARJETAS = {
   debito: "Tarjeta de débito",
   puntos: "Puntos del banco",
 };
-export const SIN_BANCO = "Sin tarjeta"; // así se llaman en el filtro las que no piden banco
+export const SIN_BANCO = "No pide banco"; // así se llaman en el filtro las que no piden banco
 
 export const MAXIMO_DESTACADAS = 3;
 
