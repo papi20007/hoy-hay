@@ -1,106 +1,5 @@
 [
   {
-    "id": "selectos-frutas-cuscatlan",
-    "negocio": "Súper Selectos",
-    "titulo": "Frutas y verduras, con crédito Cuscatlán",
-    "descripcion": "Descuento al instante en todas las frutas y verduras. No hay que registrar la compra.",
-    "descuento": "20%",
-    "categoria": "supermercado",
-    "tipo": "diaria",
-    "dias": [
-      "martes"
-    ],
-    "fechaInicio": "2026-01-06",
-    "fechaFin": "2026-12-29",
-    "zona": "Varias sucursales",
-    "condiciones": "Solo con tarjetas de crédito Cuscatlán. Revisá los términos completos en la página del banco.",
-    "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/S%C3%BAper%20Selectos/7959",
-    "fechaVerificada": "2026-12-29",
-    "banco": "Cuscatlán",
-    "tarjeta": [
-      "credito"
-    ],
-    "imagen": "https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=1200&h=800&fit=crop&q=75&auto=format",
-    "destacada": false
-  },
-  {
-    "id": "gelu-bancoagricola",
-    "negocio": "Gelú",
-    "titulo": "Gelato, con tarjeta Bancoagrícola",
-    "descripcion": "Descuento en gelato del menú a precio regular.",
-    "descuento": "20%",
-    "categoria": "comida",
-    "tipo": "diaria",
-    "dias": [
-      "lunes",
-      "martes"
-    ],
-    "fechaInicio": "2026-12-01",
-    "fechaFin": "2026-12-29",
-    "zona": "Varias sucursales",
-    "condiciones": "Con tarjeta de crédito o débito Mastercard Bancoagrícola. Descuento máximo de $20 por cliente. No se combina con otras promociones ni aplica en la propina.",
-    "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
-    "banco": "Bancoagrícola",
-    "tarjeta": [
-      "credito",
-      "debito"
-    ],
-    "imagen": "https://images.unsplash.com/photo-1718810125230-e8e2271354f5?w=1200&h=800&fit=crop&q=75&auto=format",
-    "destacada": false
-  },
-  {
-    "id": "squisito-bancoagricola",
-    "negocio": "Squisito",
-    "titulo": "Pizza a la leña, con tarjeta Bancoagrícola",
-    "descripcion": "Descuento al instante en el menú a precio regular, en el km 16 de El Boquerón.",
-    "descuento": "15%",
-    "categoria": "comida",
-    "tipo": "diaria",
-    "dias": [
-      "martes"
-    ],
-    "fechaInicio": "2026-08-04",
-    "fechaFin": "2026-12-29",
-    "zona": "Volcán de San Salvador",
-    "condiciones": "Con tarjeta de crédito o débito Mastercard Bancoagrícola. Descuento máximo de $30 por cuenta. No aplica en la propina.",
-    "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
-    "banco": "Bancoagrícola",
-    "tarjeta": [
-      "credito",
-      "debito"
-    ],
-    "imagen": "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=1200&h=800&fit=crop&q=75&auto=format",
-    "destacada": false
-  },
-  {
-    "id": "el-zocalo-promerica",
-    "negocio": "El Zócalo",
-    "titulo": "Comida mexicana, con tarjeta Promerica",
-    "descripcion": "Descuento al instante en el menú a la carta a precio regular.",
-    "descuento": "30%",
-    "categoria": "comida",
-    "tipo": "diaria",
-    "dias": [
-      "lunes",
-      "martes"
-    ],
-    "fechaInicio": "2026-12-01",
-    "fechaFin": "2026-12-29",
-    "zona": "Chalatenango y Usulután",
-    "condiciones": "Con tarjeta de crédito o débito Promerica. Aplica hasta $100 de compra por mesa. Pedilo al mesero cuando vayás a pagar. No aplica en feriados, eventos, parrilladas, alcohol, bebidas con refill, propina ni delivery.",
-    "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/el-zocalo",
-    "fechaVerificada": "2026-12-29",
-    "banco": "Promerica",
-    "tarjeta": [
-      "credito",
-      "debito"
-    ],
-    "imagen": "https://images.unsplash.com/photo-1611699363937-f676488ef40b?w=1200&h=800&fit=crop&q=75&auto=format",
-    "destacada": false
-  },
-  {
     "id": "nuna-promerica",
     "negocio": "Nuna Fusión Peruana",
     "titulo": "Cocina peruana, con tarjeta Promerica",
@@ -116,7 +15,7 @@
     "zona": "Antiguo Cuscatlán",
     "condiciones": "Con tarjeta de crédito o débito Promerica. Descuento máximo de $40, una cuenta por mesa. No se combina con otras promociones.",
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/nuna",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Promerica",
     "tarjeta": [
       "credito",
@@ -143,7 +42,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Con tarjeta de crédito o débito Bancoagrícola, solo en taquilla y pidiendo el beneficio. Cada película entra desde el segundo lunes después de su estreno. No aplica en XD, 3D, 4D, DBOX ni funciones especiales. Máximo 5 promociones por persona.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "credito",
@@ -173,7 +72,7 @@
     "zona": "Santa Tecla",
     "condiciones": "Con tarjeta de crédito o débito Promerica, de 4 a 9 p. m. No aplica en días festivos ni feriados, ni en la propina.",
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/tok-sushi",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Promerica",
     "tarjeta": [
       "credito",
@@ -199,7 +98,7 @@
     "zona": "San Salvador y El Zonte",
     "condiciones": "Con tarjeta de crédito o débito Promerica. Descuento máximo de $40 por día. No aplica en días festivos ni feriados: preguntá antes si vas el 24 o el 31. Tampoco en propina ni delivery.",
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/olas-permanentes",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Promerica",
     "tarjeta": [
       "credito",
@@ -224,7 +123,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Con tarjeta de crédito o débito Mastercard Bancoagrícola. Descuento máximo de $25 por cliente al día. No aplica sobre otras promociones. La lista de tiendas está en la página del banco.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "credito",
@@ -246,7 +145,7 @@
     "zona": "Todo el país",
     "condiciones": "Con tarjeta de crédito o débito Bancoagrícola, solo en tiendas físicas. No se combina con otras promociones.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "credito",
@@ -268,7 +167,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Con Credisiman Visa emitida en El Salvador. Reintegro máximo de $20 en el mes, que puede tardar hasta 40 días. No aplica sobre otras promociones.",
     "enlaceFuente": "https://credisiman.com/promotion/SV/detail/tjT3Vb6Jnl6UrIRFZbSAOg==",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Credisiman",
     "tarjeta": [
       "credito"
@@ -289,7 +188,7 @@
     "zona": "Todo el país",
     "condiciones": "Reportá la compra a más tardar el 3 de enero. Descuento máximo de $15 en el mes por cuenta. También aplica en compras en línea.",
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/cinesdics",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "FEDECRÉDITO",
     "tarjeta": [
       "credito"
@@ -310,7 +209,7 @@
     "zona": "Todo el país",
     "condiciones": "Solo tarjetas Oro, Platinum e Infinite. Reportá la compra a más tardar el 3 de enero. Máximo en el mes: $15 con Oro, $20 con Platinum y $25 con Infinite. Consultá qué comercios aplican al 2221-3333.",
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/vetsdics",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "FEDECRÉDITO",
     "tarjeta": [
       "credito"
@@ -331,7 +230,7 @@
     "zona": "Todo el país",
     "condiciones": "Solo tarjetas Oro, Platinum e Infinite. Reportá la compra a más tardar el 3 de enero. Máximo en el mes: $15 con Oro, $20 con Platinum y $25 con Infinite. Consultá qué comercios aplican al 2221-3333.",
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/gimnsnavi",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "FEDECRÉDITO",
     "tarjeta": [
       "credito"
@@ -352,7 +251,7 @@
     "zona": "Todo el país",
     "condiciones": "Solo tarjetas Oro, Platinum e Infinite. Reportá la compra a más tardar el 3 de enero. Máximo en el mes: $15 con Oro, $20 con Platinum y $25 con Infinite. Consultá qué comercios aplican al 2221-3333.",
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/lavansdics",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "FEDECRÉDITO",
     "tarjeta": [
       "credito"
@@ -373,7 +272,7 @@
     "zona": "Todo el país",
     "condiciones": "Solo con Tarjeta de Crédito Joven y en eventos seleccionados dentro del país. No aplica en cine, boletos aéreos ni eventos que patrocina FEDECRÉDITO. Reportá la compra a más tardar el 3 de enero. Máximo de $15 en el mes por cuenta.",
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/boletosdics",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "FEDECRÉDITO",
     "tarjeta": [
       "credito"
@@ -394,36 +293,12 @@
     "zona": "Todo el país",
     "condiciones": "Reportá el pago a más tardar el 3 de enero. Máximo en el mes por cuenta: $10 con Clásica, Joven, Garantizada u Oro, $15 con Platinum y $20 con Infinite. Consultá qué centros aplican al 2221-3333.",
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/colesdics",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "FEDECRÉDITO",
     "tarjeta": [
       "credito"
     ],
     "imagen": "https://images.unsplash.com/photo-1516383607781-913a19294fd1?w=1200&h=800&fit=crop&q=75&auto=format",
-    "destacada": false
-  },
-  {
-    "id": "aerolineas-fedecredito",
-    "negocio": "Aerolíneas",
-    "titulo": "Boletos de avión, con crédito FEDECRÉDITO",
-    "descripcion": "Pagás completo, reportás la compra y el descuento te aparece en el estado de cuenta.",
-    "descuento": "15%",
-    "categoria": "otros",
-    "tipo": "diaria",
-    "dias": [
-      "martes"
-    ],
-    "fechaInicio": "2026-12-01",
-    "fechaFin": "2026-12-29",
-    "zona": "Todo el país",
-    "condiciones": "Reportá la compra a más tardar el 1 de enero. Descuento máximo de $15 por martes y por cuenta. Consultá qué aerolíneas aplican al 2221-3333.",
-    "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/vuelos",
-    "fechaVerificada": "2026-12-29",
-    "banco": "FEDECRÉDITO",
-    "tarjeta": [
-      "credito"
-    ],
-    "imagen": "https://images.unsplash.com/photo-1593182440709-4b7b56482c55?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
   {
@@ -442,7 +317,7 @@
     "zona": "Todo el país",
     "condiciones": "Reportá la compra a más tardar 3 días después. Descuento máximo de $10 por jueves y por cuenta.",
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/apssdici",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "FEDECRÉDITO",
     "tarjeta": [
       "credito"
@@ -466,7 +341,7 @@
     "zona": "Todo el país",
     "condiciones": "Reportá la compra a más tardar 3 días después. Descuento máximo de $10 por jueves y por cuenta. También aplica en línea y en las apps de las farmacias.",
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/famaciasdici",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "FEDECRÉDITO",
     "tarjeta": [
       "credito"
@@ -490,7 +365,7 @@
     "zona": "Todo el país",
     "condiciones": "Reportá la compra a reportatucompra@fedecredito.com.sv, a más tardar 3 días después. Descuento máximo de $15 por jueves y por cuenta. Consultá qué comercios aplican al 2221-3333.",
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/pirotecnia2026",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "FEDECRÉDITO",
     "tarjeta": [
       "credito"
@@ -518,7 +393,7 @@
     "zona": "San Salvador y Santa Tecla",
     "condiciones": "Con tarjeta de crédito o débito Promerica. Descuento máximo de $40, una transacción por tarjeta y mesa. No aplica en propina, días festivos ni feriados.",
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/a-lo-peruano",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Promerica",
     "tarjeta": [
       "credito",
@@ -544,7 +419,7 @@
     "zona": "San Salvador",
     "condiciones": "Con tarjeta de crédito o débito Promerica. Aplica hasta $100 de compra por mesa. Pedilo al mesero cuando vayás a pagar. No aplica en días festivos, feriados, reservaciones previas ni eventos.",
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/panka",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Promerica",
     "tarjeta": [
       "credito",
@@ -570,7 +445,7 @@
     "zona": "San Salvador",
     "condiciones": "Con tarjeta de crédito o débito Promerica. Aplica hasta $100 de compra por mesa. Pedilo al mesero cuando vayás a pagar. No aplica en días festivos, feriados, reservaciones previas ni eventos.",
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/se%C3%B1or-gaucho",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Promerica",
     "tarjeta": [
       "credito",
@@ -600,7 +475,7 @@
     "zona": "Sucursal por confirmar",
     "condiciones": "Con tarjeta de crédito o débito Promerica. Descuento máximo de $30. No aplica en días festivos ni feriados, ni con otras promociones.",
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/jorner",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Promerica",
     "tarjeta": [
       "credito",
@@ -622,7 +497,7 @@
     "zona": "Varias sucursales",
     "condiciones": "20% con tarjetas Black e Infinite, y 15% con las demás de crédito y débito Mastercard. No aplica en lentes de contacto, accesorios, ni si comprás solo el aro o solo el lente.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "credito",
@@ -652,7 +527,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Con tarjeta de crédito o débito Bancoagrícola. No aplica los sábados.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "credito",
@@ -674,7 +549,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Con tarjeta de crédito o débito Bancoagrícola. Descuento máximo de $75. No aplica en propina ni en productos en promoción.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "credito",
@@ -700,7 +575,7 @@
     "zona": "Sucursal por confirmar",
     "condiciones": "20% con Black e Infinite (máximo $20 por mesa) y 15% con Platinum (máximo $15 por mesa). Otras tarjetas no aplican.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "credito",
@@ -726,7 +601,7 @@
     "zona": "San Salvador y alrededores",
     "condiciones": "Con tarjeta de crédito Bancoagrícola o débito Mastercard. Descuento máximo de $35 por cliente. Solo en horario de cena, dentro del restaurante. No aplica en la propina.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "credito",
@@ -751,7 +626,7 @@
     "zona": "Todo el país",
     "condiciones": "Tenés que pagar la compra completa con Puntos Bancoagrícola, en productos a precio regular. No se combina con otras promociones. En Adidas no aplica en productos oficiales del Mundial 2026.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "puntos"
@@ -775,7 +650,7 @@
     "zona": "Todo el país",
     "condiciones": "Tenés que pagar la compra completa con Puntos Bancoagrícola, en productos a precio regular. No se combina con otras promociones.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "puntos"
@@ -799,7 +674,7 @@
     "zona": "Todo el país",
     "condiciones": "Solo pagando con Puntos Bancoagrícola. Descuento máximo de $60 y hasta 5 productos iguales por compra. No aplica en medicamentos controlados ni en fórmulas y leches infantiles.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "puntos"
@@ -820,7 +695,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Con tarjeta de crédito o débito Cuscatlán. El porcentaje depende del aro. Revisá los términos completos en la página del banco.",
     "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Fudem/13602",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Cuscatlán",
     "tarjeta": [
       "credito",
@@ -842,7 +717,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Con tarjeta de crédito o débito Cuscatlán. Revisá los términos completos en la página del banco.",
     "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/%C3%93ptica%20La%20Joya/11193",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Cuscatlán",
     "tarjeta": [
       "credito",
@@ -864,7 +739,7 @@
     "zona": "San Salvador",
     "condiciones": "Con tarjeta de crédito o débito Cuscatlán. Solo en los platos seleccionados. Revisá los términos completos en la página del banco.",
     "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Hotel%20Mirador%20Plaza/13905",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Cuscatlán",
     "tarjeta": [
       "credito",
@@ -886,7 +761,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Solo con tarjeta de débito Cuscatlán. En sala VIP cuesta $9.70. Revisá los términos completos en la página del banco.",
     "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Cinepolis/8853",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Cuscatlán",
     "tarjeta": [
       "debito"
@@ -907,7 +782,7 @@
     "zona": "Todo el país",
     "condiciones": "Solo con tarjetas de crédito Cuscatlán. Tenés que reportar la compra. Descuento máximo de $25.",
     "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Banco%20CUSCATLAN/14197",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Cuscatlán",
     "tarjeta": [
       "credito"
@@ -928,7 +803,7 @@
     "zona": "Todo el país",
     "condiciones": "Solo con tarjetas de crédito Cuscatlán. Tenés que reportar la compra. Descuento máximo de $25 por compra.",
     "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Banco%20CUSCATLAN/14230",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Cuscatlán",
     "tarjeta": [
       "credito"
@@ -949,7 +824,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Solo con tarjetas de crédito Cuscatlán. Descuento máximo de $30 por tarjeta.",
     "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Totto/14229",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Cuscatlán",
     "tarjeta": [
       "credito"
@@ -970,7 +845,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Con tarjeta de crédito o débito BAC. Solo calzado de caballero. Una promoción por cliente al día. No aplica en Skechers Outlet.",
     "enlaceFuente": "https://www.mipromo.com/sv/deal/58107/tienda-skechers/15-de-descuento-en-calzado-de-caballero-skechers",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "BAC",
     "tarjeta": [
       "credito",
@@ -996,34 +871,13 @@
     "zona": "San Salvador",
     "condiciones": "Con tarjeta de crédito o débito BAC, para comer en Presidente Plaza, Millennium Plaza y Metrocentro. No aplica para llevar.",
     "enlaceFuente": "https://www.mipromo.com/sv/deal/58553/willys-wings/50-de-descuento-en-tu-segundo-plato-en-productos-seleccionad",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "BAC",
     "tarjeta": [
       "credito",
       "debito"
     ],
     "imagen": "https://images.unsplash.com/photo-1600555379765-f82335a7b1b0?w=1200&h=800&fit=crop&q=75&auto=format",
-    "destacada": false
-  },
-  {
-    "id": "pedidosya-mercados-bac",
-    "negocio": "PedidosYa Mercados",
-    "titulo": "Súper a domicilio, con crédito BAC",
-    "descripcion": "Descuento al instante en la sección Mercados, solo el martes 29.",
-    "descuento": "40%",
-    "categoria": "supermercado",
-    "tipo": "semanal",
-    "fechaInicio": "2026-12-29",
-    "fechaFin": "2026-12-29",
-    "zona": "Donde llega PedidosYa",
-    "condiciones": "Solo para usuarios de PedidosYa Plus con tarjeta de crédito BAC. Descuento máximo de $8, hasta 2 órdenes en el día.",
-    "enlaceFuente": "https://www.mipromo.com/sv/deal/58580/pedidos-ya/40-de-descuento-en-pedidosya-en-la-seccion-de-mercados",
-    "fechaVerificada": "2026-12-29",
-    "banco": "BAC",
-    "tarjeta": [
-      "credito"
-    ],
-    "imagen": "https://images.unsplash.com/photo-1652262968340-b735524f9ae4?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
   {
@@ -1039,7 +893,7 @@
     "zona": "Donde llega PedidosYa",
     "condiciones": "Solo para usuarios de PedidosYa Plus con tarjeta de crédito o débito BAC. Descuento máximo de $8, hasta 2 órdenes en el día.",
     "enlaceFuente": "https://www.mipromo.com/sv/deal/58582/pedidos-ya/40-de-descuento-en-pedidosya-en-la-seccion-de-bebidas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "BAC",
     "tarjeta": [
       "credito",
@@ -1061,7 +915,7 @@
     "zona": "San Salvador",
     "condiciones": "Solo en la clínica de la Alameda Roosevelt. Con tarjeta de crédito BAC. No aplica en paquetes ni en otras promociones.",
     "enlaceFuente": "https://www.mipromo.com/sv/deal/55146/salud-digna/10-de-descuento-en-estudios-de-laboratorio-en-clinica-salud",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "BAC",
     "tarjeta": [
       "credito"
@@ -1082,7 +936,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Con tarjeta de crédito o débito BAC. Tenés que estar inscrito en el programa UNOVIP: te inscribís en la sucursal o al 2525-2424.",
     "enlaceFuente": "https://www.mipromo.com/sv/deal/58534/farmacias-uno/hasta-50-de-descuento-en-productos-seleccionados-en-farmacia",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "BAC",
     "tarjeta": [
       "credito",
@@ -1108,7 +962,7 @@
     "zona": "Todo el país",
     "condiciones": "Solo con Tarjeta de Débito Nómina Visa de Davivienda. Es una devolución, no un descuento al pagar: tenés que juntar al menos $20 en compras y te devuelven $7 como máximo en el mes. Puede tardar hasta 40 días.",
     "enlaceFuente": "https://promociones.davivienda.com.sv/promocion/7-de-cashback-en-restaurantes-y-comida-rapida",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Davivienda",
     "tarjeta": [
       "debito"
@@ -1135,7 +989,7 @@
     "zona": "Soyapango",
     "condiciones": "Con tarjeta Credisiman o Credisiman Visa. Descuento máximo de $10 por tarjeta al día. No se combina con otras promociones.",
     "enlaceFuente": "https://credisiman.com/promotion/SV/detail/sDXxVb6Jnl6UrIRFZbSAOg==",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Credisiman",
     "tarjeta": [
       "credito"
@@ -1162,7 +1016,7 @@
     "zona": "Antiguo Cuscatlán",
     "condiciones": "Con tarjeta Credisiman o Credisiman Visa. Descuento máximo de $15 por tarjeta al día. No se combina con otras promociones.",
     "enlaceFuente": "https://credisiman.com/promotion/SV/detail/sDXzVb6Jnl6UrIRFZbSAOg==",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Credisiman",
     "tarjeta": [
       "credito"
@@ -1183,7 +1037,7 @@
     "zona": "Varias sucursales",
     "condiciones": "En restaurantes y a domicilio. No se combina con otras promociones ni descuentos.",
     "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1200,7 +1054,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Para llevar y a domicilio. No se combina con otras promociones ni descuentos.",
     "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1217,7 +1071,7 @@
     "zona": "En línea",
     "condiciones": "Solo de lunes a miércoles, al pedir en línea. La primera pizza se paga a precio regular. No se combina con otras promociones ni descuentos.",
     "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false,
     "dias": [
@@ -1256,7 +1110,7 @@
     "zona": "En línea",
     "condiciones": "Solo al pedir en línea. No se combina con otras promociones ni descuentos.",
     "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1273,7 +1127,7 @@
     "zona": "En línea",
     "condiciones": "Solo al pedir en línea. No se combina con otras promociones ni descuentos.",
     "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1290,7 +1144,7 @@
     "zona": "En línea",
     "condiciones": "Solo al pedir en línea. No se combina con otras promociones ni descuentos.",
     "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1307,7 +1161,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Solo en Combos Wok. Aplica en restaurante, para llevar, autoservicio, domicilio, PedidosYa y Uber Eats.",
     "enlaceFuente": "https://www.chinawok.com.sv/politicas-promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1324,7 +1178,7 @@
     "zona": "En línea",
     "condiciones": "Solo en la página, la app o el call center. El precio puede variar según dónde pidás.",
     "enlaceFuente": "https://www.chinawok.com.sv/politicas-promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1341,7 +1195,7 @@
     "zona": "En línea",
     "condiciones": "Solo en la página, la app o el call center. El precio puede variar según dónde pidás.",
     "enlaceFuente": "https://www.chinawok.com.sv/politicas-promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1358,7 +1212,7 @@
     "zona": "Varias sucursales",
     "condiciones": "El precio puede variar según dónde pidás. Aplica en restaurante, en línea y a domicilio.",
     "enlaceFuente": "https://www.chinawok.com.sv/politicas-promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1375,7 +1229,7 @@
     "zona": "En línea",
     "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. No se combina con otras promociones ni con el descuento de primera compra.",
     "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1392,7 +1246,7 @@
     "zona": "En línea",
     "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. No se combina con otras promociones ni con el descuento de primera compra.",
     "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1409,7 +1263,7 @@
     "zona": "En línea",
     "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. No se combina con otras promociones ni con el descuento de primera compra.",
     "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1426,7 +1280,7 @@
     "zona": "En línea",
     "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. No se combina con otras promociones ni con el descuento de primera compra.",
     "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1461151304267-38535e780c79?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1443,7 +1297,7 @@
     "zona": "En línea",
     "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. No se combina con otras promociones ni con el descuento de primera compra.",
     "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1460,7 +1314,7 @@
     "zona": "En línea",
     "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. No se combina con otras promociones ni con el descuento de primera compra.",
     "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1477,7 +1331,7 @@
     "zona": "En línea",
     "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. No se combina con otras promociones ni con el descuento de primera compra.",
     "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1494,7 +1348,7 @@
     "zona": "En línea",
     "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. No se combina con otras promociones ni con el descuento de primera compra.",
     "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1511,7 +1365,7 @@
     "zona": "En línea",
     "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. Con Credisiman el descuento sube a 30%. No se combina con otras promociones ni con el descuento de primera compra.",
     "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1567113463300-102a7eb3cb26?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1528,7 +1382,7 @@
     "zona": "En línea",
     "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. Con Credisiman el descuento sube a 30%. No se combina con otras promociones ni con el descuento de primera compra.",
     "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1545,7 +1399,7 @@
     "zona": "En línea",
     "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. Con Credisiman el descuento sube a 25%. No se combina con otras promociones ni con el descuento de primera compra.",
     "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1605733160314-4fc7dac4bb16?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1562,7 +1416,7 @@
     "zona": "En línea",
     "condiciones": "Solo en siman.com y por WhatsApp, en productos seleccionados; no aplica en tiendas. Con Credisiman el descuento sube a 25%. No se combina con otras promociones ni con el descuento de primera compra.",
     "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1580,7 +1434,7 @@
     "zona": "En línea",
     "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
     "enlaceFuente": "https://www.omnisport.com/promociones/super-precios-ultima-oportunidad",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1598,7 +1452,7 @@
     "zona": "En línea",
     "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
     "enlaceFuente": "https://www.omnisport.com/promociones/promociones-refrigeradoras-1",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1616,7 +1470,7 @@
     "zona": "En línea",
     "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
     "enlaceFuente": "https://www.omnisport.com/promociones/tv-promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1461151304267-38535e780c79?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1634,7 +1488,7 @@
     "zona": "En línea",
     "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
     "enlaceFuente": "https://www.omnisport.com/promociones/tv-promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1461151304267-38535e780c79?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1652,7 +1506,7 @@
     "zona": "En línea",
     "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
     "enlaceFuente": "https://www.omnisport.com/promociones/promolaptop-audifonos",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1670,7 +1524,7 @@
     "zona": "En línea",
     "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
     "enlaceFuente": "https://www.omnisport.com/promociones/promolaptop-audifonos",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1688,7 +1542,7 @@
     "zona": "En línea",
     "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
     "enlaceFuente": "https://www.omnisport.com/promociones/promociones-smartwatch",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1706,7 +1560,7 @@
     "zona": "En línea",
     "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
     "enlaceFuente": "https://www.omnisport.com/promociones/promo-camas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1724,7 +1578,7 @@
     "zona": "En línea",
     "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
     "enlaceFuente": "https://www.omnisport.com/promociones/promociones-cocinas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -1741,7 +1595,7 @@
     "zona": "Todo el país",
     "condiciones": "Reportá la compra a más tardar el 2 de enero. Descuento máximo de $15 por cuenta, sumando los dos días. También aplica en compras locales por internet. No aplica con la tarjeta Empresarial.",
     "enlaceFuente": "https://fedecredito.com.sv/promociones/ver/superect2",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "FEDECRÉDITO",
     "tarjeta": [
       "credito"
@@ -1770,7 +1624,7 @@
     "zona": "San Salvador",
     "condiciones": "Con tarjeta de crédito o débito Promerica. Aplica hasta $100 de compra por cliente. No aplica en menú ejecutivo, feriados, propina ni delivery.",
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/la-parilla-del-pana",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Promerica",
     "tarjeta": [
       "credito",
@@ -1798,7 +1652,7 @@
     "zona": "Playa",
     "condiciones": "Descuento máximo de $20 con crédito y $10 con débito. No aplica pagando con puntos ni en cuotas.",
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/legends-at-the-pier",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Promerica",
     "tarjeta": [
       "credito",
@@ -1820,7 +1674,7 @@
     "zona": "San Salvador",
     "condiciones": "Con tarjeta de crédito o débito Promerica. Descuento máximo de $25 por tarjeta, en una sola transacción. Solo menú a precio regular, para comer en el restaurante.",
     "enlaceFuente": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/fairfield-y-courtyard",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Promerica",
     "tarjeta": [
       "credito",
@@ -1846,7 +1700,7 @@
     "zona": "Sucursal por confirmar",
     "condiciones": "Con tarjeta de crédito o débito Mastercard Bancoagrícola. Descuento máximo de $30 por transacción. No se combina con otras promociones.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "credito",
@@ -1875,7 +1729,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Con tarjeta de crédito o débito Mastercard Bancoagrícola, de 8 a. m. a 5 p. m. Solo estudios ambulatorios. No incluye honorarios médicos ni estudios con medio de contraste.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "credito",
@@ -1898,7 +1752,7 @@
     "zona": "San Salvador",
     "condiciones": "Con tarjeta de crédito o débito Mastercard Bancoagrícola. Con Black, Infinite y Platinum cuesta $180. Solo en la sucursal Escalón y con cita previa al 6083-7446.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "credito",
@@ -1920,7 +1774,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Con tarjeta Bancoagrícola. No aplica en consultas ni con otras promociones. Consultá las sucursales en la página del banco.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "credito",
@@ -1942,7 +1796,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Con tarjeta de crédito o débito Bancoagrícola, en compras de $15 o más. No se combina con otras promociones.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "credito",
@@ -1964,7 +1818,7 @@
     "zona": "Varias sucursales",
     "condiciones": "Con tarjeta de crédito o débito Bancoagrícola, en compras de $15 o más. No se combina con otras promociones.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "credito",
@@ -1986,7 +1840,7 @@
     "zona": "Todo el país",
     "condiciones": "Con tarjeta de crédito o débito Mastercard Bancoagrícola. Solo al abrir un casillero nuevo con el plan prepago anual en tarifa regular.",
     "enlaceFuente": "https://www.bancoagricola.com/promociones",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Bancoagrícola",
     "tarjeta": [
       "credito",
@@ -2011,7 +1865,7 @@
     "zona": "Antiguo Cuscatlán",
     "condiciones": "Con tarjeta de crédito BAC. La página también menciona débito, pero las restricciones solo dicen crédito: preguntá antes. No se combina con otras promociones.",
     "enlaceFuente": "https://www.mipromo.com/sv/deal/58641/columbia-sportswear/20-de-descuento-en-toda-la-tienda-columbia",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "BAC",
     "tarjeta": [
       "credito"
@@ -2035,7 +1889,7 @@
     "zona": "Antiguo Cuscatlán",
     "condiciones": "Con tarjeta de crédito BAC. La página también menciona débito, pero las restricciones solo dicen crédito: preguntá antes. No se combina con otras promociones.",
     "enlaceFuente": "https://www.mipromo.com/sv/deal/58647/speedo/20-de-descuento-en-toda-la-tienda-speedo",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "BAC",
     "tarjeta": [
       "credito"
@@ -2056,7 +1910,7 @@
     "zona": "Ciudad Merliot",
     "condiciones": "Solo con tarjeta de crédito BAC, con la tarjeta presente. No aplica pagando con billeteras digitales.",
     "enlaceFuente": "https://www.mipromo.com/sv/deal/58539/muebles-molina/15-de-descuento-en-salas-y-comedores",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "BAC",
     "tarjeta": [
       "credito"
@@ -2077,7 +1931,7 @@
     "zona": "Sucursal por confirmar",
     "condiciones": "Con tarjeta de crédito Cuscatlán. Descuento máximo de $5 por tarjeta al día. Revisá los términos completos en la página del banco.",
     "enlaceFuente": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Los%20Ranchos/10306",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "banco": "Cuscatlán",
     "tarjeta": [
       "credito"
@@ -2115,7 +1969,7 @@
     "zona": "En línea",
     "condiciones": "Solo en siman.com y por WhatsApp, no en tiendas físicas. Aplica en productos seleccionados, con cualquier forma de pago. No se combina con otras promociones.",
     "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -2132,7 +1986,7 @@
     "zona": "En línea",
     "condiciones": "Solo en siman.com y por WhatsApp, no en tiendas físicas. Aplica en productos seleccionados, con cualquier forma de pago. No se combina con otras promociones.",
     "enlaceFuente": "https://sv.siman.com/condiciones-ofertas",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   },
@@ -2150,7 +2004,7 @@
     "zona": "En línea",
     "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
     "enlaceFuente": "https://www.omnisport.com/promociones/promotablets",
-    "fechaVerificada": "2026-12-29",
+    "fechaVerificada": "2026-12-30",
     "imagen": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1200&h=800&fit=crop&q=75&auto=format",
     "destacada": false
   }
