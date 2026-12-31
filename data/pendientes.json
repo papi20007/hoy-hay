@@ -9,11 +9,11 @@
       "categoria": "comida",
       "tipo": "semanal",
       "fechaInicio": "2026-09-15",
-      "fechaFin": "2027-01-15",
-      "zona": "En línea",
-      "condiciones": "Solo al pedir en línea. No se combina con otras promociones ni descuentos.",
+      "fechaFin": "2027-01-16",
+      "zona": "Varias sucursales",
+      "condiciones": "En línea, para llevar y a domicilio. No se combina con otras promociones ni descuentos.",
       "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
-      "fechaVerificada": "2026-12-30",
+      "fechaVerificada": "2026-12-31",
       "imagen": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1200&h=800&fit=crop&q=75&auto=format",
       "destacada": false
     },
@@ -36,7 +36,7 @@
         "debito"
       ],
       "imagen": "https://images.unsplash.com/photo-1667687435942-4fdff73a3ed6?w=1200&h=800&fit=crop&q=75&auto=format",
-      "fechaVerificada": "2026-12-30",
+      "fechaVerificada": "2026-12-31",
       "destacada": false
     },
     {
@@ -57,7 +57,7 @@
         "credito",
         "debito"
       ],
-      "fechaVerificada": "2026-12-30",
+      "fechaVerificada": "2026-12-31",
       "destacada": false
     },
     {
@@ -79,7 +79,7 @@
         "debito"
       ],
       "imagen": "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=1200&h=800&fit=crop&q=75&auto=format",
-      "fechaVerificada": "2026-12-30",
+      "fechaVerificada": "2026-12-31",
       "destacada": false
     },
     {
@@ -101,7 +101,7 @@
         "debito"
       ],
       "imagen": "https://images.unsplash.com/photo-1605733160314-4fc7dac4bb16?w=1200&h=800&fit=crop&q=75&auto=format",
-      "fechaVerificada": "2026-12-30",
+      "fechaVerificada": "2026-12-31",
       "destacada": false
     },
     {
@@ -123,7 +123,7 @@
         "debito"
       ],
       "imagen": "https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1200&h=800&fit=crop&q=75&auto=format",
-      "fechaVerificada": "2026-12-30",
+      "fechaVerificada": "2026-12-31",
       "destacada": false
     },
     {
@@ -144,7 +144,7 @@
         "credito"
       ],
       "imagen": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1200&h=800&fit=crop&q=75&auto=format",
-      "fechaVerificada": "2026-12-30",
+      "fechaVerificada": "2026-12-31",
       "destacada": false
     },
     {
@@ -167,7 +167,7 @@
         "debito"
       ],
       "imagen": "https://images.unsplash.com/photo-1657208431551-cbf415b8ef26?w=1200&h=800&fit=crop&q=75&auto=format",
-      "fechaVerificada": "2026-12-30",
+      "fechaVerificada": "2026-12-31",
       "destacada": false
     },
     {
@@ -190,7 +190,7 @@
         "debito"
       ],
       "imagen": "https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=1200&h=800&fit=crop&q=75&auto=format",
-      "fechaVerificada": "2026-12-30",
+      "fechaVerificada": "2026-12-31",
       "destacada": false
     },
     {
@@ -219,7 +219,7 @@
         "debito"
       ],
       "imagen": "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=1200&h=800&fit=crop&q=75&auto=format",
-      "fechaVerificada": "2026-12-30",
+      "fechaVerificada": "2026-12-31",
       "destacada": false
     },
     {
@@ -241,7 +241,7 @@
         "debito"
       ],
       "imagen": "https://images.unsplash.com/photo-1493770348161-369560ae357d?w=1200&h=800&fit=crop&q=75&auto=format",
-      "fechaVerificada": "2026-12-30",
+      "fechaVerificada": "2026-12-31",
       "destacada": false
     },
     {
@@ -258,7 +258,7 @@
       "condiciones": "Solo al pedir en línea. Por $1 más la cambiás a una de especialidad. No se combina con otras promociones ni descuentos.",
       "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
       "imagen": "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=1200&h=800&fit=crop&q=75&auto=format",
-      "fechaVerificada": "2026-12-30",
+      "fechaVerificada": "2026-12-31",
       "destacada": false
     },
     {
@@ -275,7 +275,7 @@
       "categoria": "tecnologia",
       "descuento": "Hasta 35%",
       "imagen": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=1200&h=800&fit=crop&q=75&auto=format",
-      "fechaVerificada": "2026-12-30",
+      "fechaVerificada": "2026-12-31",
       "destacada": false
     },
     {
@@ -292,7 +292,127 @@
       "categoria": "otros",
       "descuento": "Hasta 25%",
       "imagen": "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&h=800&fit=crop&q=75&auto=format",
-      "fechaVerificada": "2026-12-30",
+      "fechaVerificada": "2026-12-31",
+      "destacada": false
+    },
+    {
+      "id": "combo-duo-papa-johns",
+      "negocio": "Papa John's",
+      "titulo": "Combo Dúo",
+      "descripcion": "Dos pizzas súper personales de jamón o pepperoni, 8 nuditos de ajo y dos sodas de 300 ml.",
+      "precioOferta": 11.99,
+      "categoria": "comida",
+      "tipo": "semanal",
+      "fechaInicio": "2026-07-20",
+      "fechaFin": "2027-02-28",
+      "zona": "En línea",
+      "condiciones": "Solo al pedir en línea. No se combina con otras promociones ni descuentos.",
+      "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
+      "fechaVerificada": "2026-12-31",
+      "imagen": "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=1200&h=800&fit=crop&q=75&auto=format",
+      "destacada": false
+    },
+    {
+      "id": "duo-grande-papa-johns",
+      "negocio": "Papa John's",
+      "titulo": "Dos pizzas grandes",
+      "descripcion": "Dos pizzas grandes, de jamón o pepperoni.",
+      "precioOferta": 15.99,
+      "categoria": "comida",
+      "tipo": "semanal",
+      "fechaInicio": "2026-07-20",
+      "fechaFin": "2027-02-28",
+      "zona": "En línea",
+      "condiciones": "Solo al pedir en línea. No se combina con otras promociones ni descuentos.",
+      "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
+      "fechaVerificada": "2026-12-31",
+      "imagen": "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=1200&h=800&fit=crop&q=75&auto=format",
+      "destacada": false
+    },
+    {
+      "id": "paquete-amigo-papa-johns",
+      "negocio": "Papa John's",
+      "titulo": "Paquete Amigos",
+      "descripcion": "Dos pizzas grandes, de jamón o pepperoni, y una orden de cheesesticks.",
+      "precioOferta": 17.99,
+      "categoria": "comida",
+      "tipo": "semanal",
+      "fechaInicio": "2026-07-20",
+      "fechaFin": "2027-02-28",
+      "zona": "En línea",
+      "condiciones": "Solo al pedir en línea. No se combina con otras promociones ni descuentos.",
+      "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
+      "fechaVerificada": "2026-12-31",
+      "imagen": "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=1200&h=800&fit=crop&q=75&auto=format",
+      "destacada": false
+    },
+    {
+      "id": "banquete-gigante-papa-johns",
+      "negocio": "Papa John's",
+      "titulo": "Banquete Gigante",
+      "descripcion": "Una pizza gigante de un ingrediente, 8 nuditos de ajo y una soda de 1.25 litros.",
+      "precioOferta": 14.99,
+      "categoria": "comida",
+      "tipo": "semanal",
+      "fechaInicio": "2021-08-11",
+      "fechaFin": "2027-01-18",
+      "zona": "Varias sucursales",
+      "condiciones": "En línea, para llevar y a domicilio. No se combina con otras promociones ni descuentos.",
+      "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
+      "fechaVerificada": "2026-12-31",
+      "imagen": "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=1200&h=800&fit=crop&q=75&auto=format",
+      "destacada": false
+    },
+    {
+      "id": "banquete-especialidad-papa-johns",
+      "negocio": "Papa John's",
+      "titulo": "Banquete Gigante de especialidad",
+      "descripcion": "Una pizza gigante de especialidad, 8 nuditos de ajo y una soda de 1.25 litros.",
+      "precioOferta": 16.99,
+      "categoria": "comida",
+      "tipo": "semanal",
+      "fechaInicio": "2020-05-28",
+      "fechaFin": "2027-01-18",
+      "zona": "Varias sucursales",
+      "condiciones": "En línea, para llevar y a domicilio. No se combina con otras promociones ni descuentos.",
+      "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
+      "fechaVerificada": "2026-12-31",
+      "imagen": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&h=800&fit=crop&q=75&auto=format",
+      "destacada": false
+    },
+    {
+      "id": "papadia-papa-johns",
+      "negocio": "Papa John's",
+      "titulo": "Papadia con soda entre semana",
+      "descripcion": "Elegís entre chicken BBQ, jamón con hongos o pepperoni con salchicha italiana. De lunes a viernes incluye una soda de 300 ml.",
+      "precioOferta": 5.99,
+      "categoria": "comida",
+      "tipo": "semanal",
+      "fechaInicio": "2021-03-01",
+      "fechaFin": "2027-01-18",
+      "zona": "Varias sucursales",
+      "condiciones": "En línea, a domicilio y en sucursales seleccionadas. Sábado y domingo no incluye la soda. No se combina con otras promociones ni descuentos.",
+      "enlaceFuente": "https://www.papajohns.com.sv/site/ofertas.html",
+      "fechaVerificada": "2026-12-31",
+      "imagen": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&h=800&fit=crop&q=75&auto=format",
+      "destacada": false
+    },
+    {
+      "id": "celular-redmi-17-omnisport",
+      "negocio": "Omnisport",
+      "titulo": "Celular Xiaomi Redmi 17 de 128 GB",
+      "descripcion": "En negro, azul o verde.",
+      "precioAntes": 280,
+      "precioOferta": 179,
+      "categoria": "tecnologia",
+      "tipo": "semanal",
+      "fechaInicio": "2026-12-07",
+      "fechaFin": "2027-01-07",
+      "zona": "En línea",
+      "condiciones": "Precio de la tienda en línea, según existencias. Confirmá el modelo y el precio antes de pagar.",
+      "enlaceFuente": "https://www.omnisport.com/promociones/promociones-telefonos",
+      "fechaVerificada": "2026-12-31",
+      "imagen": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1200&h=800&fit=crop&q=75&auto=format",
       "destacada": false
     }
   ],
